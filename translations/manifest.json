@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-03T07:41:10.388720+00:00",
+  "generatedAt": "2026-12-03T08:47:32.688277+00:00",
   "commit": "local",
   "files": {
     "styles.json": {
@@ -16684,116 +16684,116 @@
       "size": 7731
     },
     "scenarios/活动/新剧情/10476a0_nml/zh_Hans.json": {
-      "sha256": "a2a556caa77d6db8db96ca68d79d9392acf8b5ff259edc774ede6a13410bba1d",
-      "size": 3682
+      "sha256": "4d76f0c09dcab69d58782406019cfd02ff6de9b32e429e1857c244391e0fa2af",
+      "size": 5944
     },
     "scenarios/活动/新剧情/10476a1_r18/zh_Hans.json": {
-      "sha256": "d18736fd2518b68103db3977b8bbd4417ef3035f3035c172181fd24d1ea943a0",
-      "size": 8512
+      "sha256": "68e8e3415e06d0730ed1f6ff20dfb693749b07fe19defc4c7872d471e1e37dfe",
+      "size": 13936
     },
     "scenarios/活动/新剧情/10476b0_nml/zh_Hans.json": {
-      "sha256": "dd960635320c66beef545e723a518b74a954191cce0498f59a2d3d319b4ec8df",
-      "size": 3522
+      "sha256": "d489926f6505576641770fa803d002e6f233433278206bb16148dcd49e824f5f",
+      "size": 5732
     },
     "scenarios/活动/新剧情/10476b1_r18/zh_Hans.json": {
-      "sha256": "9d653ec0b50be042eb775f58bb2198446610e016c15cba101aabf3c2cb194bb2",
-      "size": 8322
+      "sha256": "f84b27c7ca404b1e828ad2de037a3f81b671322e5ff5b6ec140d113617a99236",
+      "size": 13839
     },
     "scenarios/活动/新剧情/10479a0_nml/zh_Hans.json": {
-      "sha256": "b4ec3427034a0446bc7122b1797eb9b08cefeacc14dc1c6afab8799a5b5bc9fa",
-      "size": 3560
+      "sha256": "d07141428a89dfee88a78cc56a897841c4f2b97dec94213fd87ae33dfcee12a5",
+      "size": 5762
     },
     "scenarios/活动/新剧情/10479a1_r18/zh_Hans.json": {
-      "sha256": "69cb36ff5c1a208e48329e58680091ebf207763a215191b1d28b722ca23d0f3a",
-      "size": 6968
+      "sha256": "acf411f3f80f669e21067bebde982f286eeca64e3d950cea5ce6af214ef4d074",
+      "size": 11181
     },
     "scenarios/活动/新剧情/10479b0_nml/zh_Hans.json": {
-      "sha256": "db7c8af22cefc27896e3b88b8c8b0ecb24e8e1f0f05a3c26f9936d77d676687e",
-      "size": 4768
+      "sha256": "153d27f228a8940e59ae66e9f37431c61086be050e72d822d4801ce0310cb75c",
+      "size": 7616
     },
     "scenarios/活动/新剧情/10479b1_r18/zh_Hans.json": {
-      "sha256": "9a18ff59bf0763dea9355cdb94a465c4f38979338dd66c73bd6f6d3e2f37b6f7",
-      "size": 7396
+      "sha256": "494215781a431f3378cd9b723a3e173b285fed980113749817c3280911d87f87",
+      "size": 12110
     },
     "scenarios/活动/新剧情/10480a0_nml/zh_Hans.json": {
-      "sha256": "6fcb8ba593503c3844aa78a712172d0ff0df5fa4d15b2c1e5c74a4243e35ee29",
-      "size": 3970
+      "sha256": "2f38dacaa88f0281d6403146568dfb00b591c0596c9447f96f57510812d55e22",
+      "size": 6419
     },
     "scenarios/活动/新剧情/10480a1_r18/zh_Hans.json": {
-      "sha256": "87f1a84fc9bfd1fa02fcdf7d9c2a9cdfabcabc837afb063ec73d9ad78766b374",
-      "size": 6741
+      "sha256": "1c832fe3ca667585f112fedef4f5fa3a29b551b7218935f9264237ec052b5e0e",
+      "size": 10854
     },
     "scenarios/活动/新剧情/10480b0_nml/zh_Hans.json": {
-      "sha256": "e6579e02feae2361c4f11d3a184b98a6f3084cd970ff18bc18c28e58ac68c3a3",
-      "size": 4441
+      "sha256": "6da1db9b9312391c5c39101d7e5e03f47dcf63272a6ad5723f366ba122a7f837",
+      "size": 7282
     },
     "scenarios/活动/新剧情/10480b1_r18/zh_Hans.json": {
-      "sha256": "fca43fc9fe3d3f7893e9ad85ab61066e7817af841faa498212ca056bb13dd5c5",
-      "size": 7236
+      "sha256": "261dfd7530dcf15c5af97004fcd1cde00324c9913b4f778c04846b3983f7b6d8",
+      "size": 11669
     },
     "scenarios/活动/新剧情/10482a0_nml/zh_Hans.json": {
-      "sha256": "82ecab0f0012217a3e02ff5665be502e95bbe14e362e6eb78eceb986d6a9fda4",
-      "size": 3721
+      "sha256": "f724ef2b254d6e8a8b12ca92cc9176af9d4663bb18b3478b0a36f8756eecdeae",
+      "size": 5919
     },
     "scenarios/活动/新剧情/10482a1_r18/zh_Hans.json": {
-      "sha256": "b8cc90e71b45d313fbca25fc85d6e80938552f4e3528d38b6b611c93c14df694",
-      "size": 8588
+      "sha256": "a1e20c39dbbc5164c1a4dbf04c95376801f9a3a4a1ce8f96dcb9d48da1f8d290",
+      "size": 14410
     },
     "scenarios/活动/新剧情/10482b0_nml/zh_Hans.json": {
-      "sha256": "72f23a132098a7d5d7d6944508ccbef15dc1a2029a2e7ff30a06859d7e3d2fcb",
-      "size": 4074
+      "sha256": "e08bfe6b194b7b6c5255d58430ee3c55e4599e8f768f85076ed17643ea05c4b4",
+      "size": 6561
     },
     "scenarios/活动/新剧情/10482b1_r18/zh_Hans.json": {
-      "sha256": "21cfb3d056d306c70e3699a95d8e5895a6a23b886b226648038c8e91cdf1132a",
-      "size": 7630
+      "sha256": "ab53219c33005282c5d4f4636f8bf5c35ab6b52e64c1a527133d83dcb97ec222",
+      "size": 13409
     },
     "scenarios/活动/新剧情/10489a0_nml/zh_Hans.json": {
-      "sha256": "5baa000446f750fcc8a64b49e0eb9cd79ddc6232d43daf4043326a3bf0ce0928",
-      "size": 3817
+      "sha256": "fe219abe04b4879029072273879d073e6619334d360eecd455b7ce9343e46342",
+      "size": 6344
     },
     "scenarios/活动/新剧情/10489a1_r18/zh_Hans.json": {
-      "sha256": "b7f2427f5e60299631a58fb1099151fbe88e1efd6ca51eb9613204dc7c9b5410",
-      "size": 6386
+      "sha256": "c0cf17a9fa2c40670cb6b91a1b3f3dd11da14f6100e943586071f681445f3e58",
+      "size": 11202
     },
     "scenarios/活动/新剧情/10489b0_nml/zh_Hans.json": {
-      "sha256": "46664cbfe973542c828a189fd7010ae06f6662ef4936b08841371d56094a86b4",
-      "size": 2732
+      "sha256": "a227610ae31971866023b30c6abb9acd03215906e4b1fcbc6d1720cd64735263",
+      "size": 4495
     },
     "scenarios/活动/新剧情/10489b1_r18/zh_Hans.json": {
-      "sha256": "1bfb3f70bdd4b03227390d2adbdabd5c35e1607e5f78dc796b9035e450267f60",
-      "size": 5924
+      "sha256": "ad87ae8f8f0aab6149052c45f5e4bdc1343c79055e735bf4a40e6276b6e10f50",
+      "size": 10138
     },
     "scenarios/活动/新剧情/eb111902anml/zh_Hans.json": {
-      "sha256": "989ee432e7fdf966438cadc6194a147e20c9a03cb03b72ed8fb59218a8196182",
-      "size": 1216
+      "sha256": "d66fe7c57f8cdcc135a089a063a96458c07e9860b72dc90d6bb40026e99cd50f",
+      "size": 1947
     },
     "scenarios/活动/新剧情/eb111902bnml/zh_Hans.json": {
-      "sha256": "169a05e8c0afa6c534de7c5b7cad9da2aac45dd05d918519773b814a3e84519b",
-      "size": 2223
+      "sha256": "1b99698e8b99af37a9c895debf7081e3dbcf126bc815f8622ebc4bca84c0733e",
+      "size": 3512
     },
     "scenarios/活动/新剧情/ev1119011nml/zh_Hans.json": {
-      "sha256": "7f940b4527b8bd428a67ab0294c63877b9f939d4957e56500b57f234ae0e498c",
-      "size": 7093
+      "sha256": "9529db37d19b751b3294de5014404c5f8f597a8abd8592d42d2b975f6303b30d",
+      "size": 11628
     },
     "scenarios/活动/新剧情/ev1119012nml/zh_Hans.json": {
-      "sha256": "5ab4cc661004ce2f74eaa5febf18c0a1e464c520ced246238a24423322d10978",
-      "size": 5109
+      "sha256": "fa5a3db439aff48fe4043357c739e8029f275f8c9610de5bcfb7eba2c9c104c6",
+      "size": 8343
     },
     "scenarios/活动/新剧情/ev1119031nml/zh_Hans.json": {
-      "sha256": "d4a74144c023267e6400879ab7cd46e1f181b602fb2739c01047f3f40084b981",
-      "size": 4190
+      "sha256": "87223ea17ac455a5d447ce8f6d314a3847c39e64ce6b6ac50b1778b188f15518",
+      "size": 6815
     },
     "scenarios/活动/新剧情/ev1119032nml/zh_Hans.json": {
-      "sha256": "a7d469aab1d5a075610e0e2112c497914604c8c32a293358d93d6406336594f1",
-      "size": 5173
+      "sha256": "f7f3829260a522a6b8cb4dffa9de60df4dd623c455f141bab628923d8d9aed93",
+      "size": 8422
     },
     "scenarios/活动/新剧情/ev1119041nml/zh_Hans.json": {
-      "sha256": "b5113644c3419eb6bb29add373cefed445b9bb654869f66e567b7c1c3fa49139",
-      "size": 2675
+      "sha256": "2d0977db81943a7a160cdad3fe84cc35bc29aeb20b278f2587aa948f2922d45c",
+      "size": 4394
     },
     "scenarios/活动/新剧情/ev1119042nml/zh_Hans.json": {
-      "sha256": "3619b03f4cd7de9cdabc55be10bd1cfcac8836dfa97841e9d270105e67de167f",
-      "size": 3292
+      "sha256": "df2a510a6d428949bdc830838346ee45da3f7ccb6ef72599c1afbc01503426f9",
+      "size": 5439
     },
     "scenarios/活动/犬耳对猫耳+禁忌塔/eb111302anml/zh_Hans.json": {
       "sha256": "ced8f9f29ff341b21185863b6de778e2acae6543d5d9da321e9de853aaf6e0f5",
@@ -17332,24 +17332,24 @@
       "size": 67555
     },
     "UICanvas/ability_data/zh_Hans.json": {
-      "sha256": "75bf585bf99d870e062bc77a90b7237a2a36adedaf2e37214301c89eeab10ee4",
-      "size": 550108
+      "sha256": "18c715c451746d2b29308644e3de62f0955fbe022b9f11ac6fc7a93a3244d339",
+      "size": 563790
     },
     "UICanvas/additional_login_bonus/zh_Hans.json": {
       "sha256": "6a7b6691f5edfe3b6deaab9f0ab380c844bbbb6d64ec2b777c27cd25119d9baf",
       "size": 190
     },
     "UICanvas/attach_ability_data/zh_Hans.json": {
-      "sha256": "05b2da71f59de8eaee504d548f53020d9fccc457c8f494b991532415cd3e9360",
-      "size": 73387
+      "sha256": "7b083b34c427209306d8f82b46ab080094169ed386c92f47a46d2b05f9834686",
+      "size": 74272
     },
     "UICanvas/attr_list/zh_Hans.json": {
       "sha256": "fc660c4f7501dd0c3002cf0d295e30ffb4d43c466f404b6b68c26fd0c0bcdcd3",
       "size": 161
     },
     "UICanvas/battle_event/zh_Hans.json": {
-      "sha256": "96e031bc20ba5c6610a61f626a2c37fa4a5d30f7600063f00b643146be8e7014",
-      "size": 97259
+      "sha256": "315abd27b91610bdba0adef9052d78949426e9b56ff8b21af12f9a1f08de25be",
+      "size": 97513
     },
     "UICanvas/bingo_data/zh_Hans.json": {
       "sha256": "813ff98ca7965e4dd503536e39298fb1deee5e8958ecaacf68d6932c1fd6199d",
@@ -17400,8 +17400,8 @@
       "size": 3691
     },
     "UICanvas/detail_text_data/zh_Hans.json": {
-      "sha256": "053191e246a6b3718aa5e7546a31a767e319da5653c624041811241cca00fbc0",
-      "size": 59530
+      "sha256": "d2e10289c06a6025323c6708b65ba942473b4db14561e0c30c8183f414bf2158",
+      "size": 60628
     },
     "UICanvas/endless_challenge_buff/zh_Hans.json": {
       "sha256": "569f61c1b044e9e8f97bfb180c475490e4b7fa44117dcd47a126219253286843",
@@ -17424,8 +17424,8 @@
       "size": 500679
     },
     "UICanvas/event_list_data/zh_Hans.json": {
-      "sha256": "3089fec9ded1ddd9843f7fb368e8c7141c8bf6d44e2a259b3f2dc9d11930cb27",
-      "size": 10399
+      "sha256": "38b68880d29aec5f8f6c9a5f98dd1af2be43f5437e5260bf30bb653d8c93e909",
+      "size": 11014
     },
     "UICanvas/everyones_killevent_data/zh_Hans.json": {
       "sha256": "5843b2b153c8bef3d4237abefa68ade315af1d65e62e346aac2d5bfb21458774",
@@ -17444,8 +17444,8 @@
       "size": 159324
     },
     "UICanvas/gacha_detail_data/zh_Hans.json": {
-      "sha256": "f223ac5feb6d1e4880b8e98ff353aedd8ce1f4698244dd6e7329536261d59f50",
-      "size": 6671540
+      "sha256": "bff144840bf1cf694d61fc87e486f893a8a8035e811642d32acbe6c82b362845",
+      "size": 6762196
     },
     "UICanvas/gacha_stamp_sheet_data/zh_Hans.json": {
       "sha256": "1469d8383f69a1419b1035fe2fcc5be7aa43a35dddfb3de6eb78eb96d8322116",
@@ -17460,8 +17460,8 @@
       "size": 1457
     },
     "UICanvas/general_buff_debuff_data/zh_Hans.json": {
-      "sha256": "77b91507bdbfd37e3cd3d427e90bc85b3e0e39db5dc98974fd83b41c6f1fd902",
-      "size": 4954
+      "sha256": "a369a0eefe9065a5d7ef508360a79e2b918a83fba5376ac873cc8a86d7f9d6c5",
+      "size": 5553
     },
     "UICanvas/header_message_data/zh_Hans.json": {
       "sha256": "56359645103a19c5a26be7ef2f9f5a65e567dbf81d1c3fd3737c73fc8948dca1",
@@ -17472,8 +17472,8 @@
       "size": 4295
     },
     "UICanvas/help_window_data/zh_Hans.json": {
-      "sha256": "5ff7e6b7f203c9ffb3d0da643d7671bb2782890f7dca7c3b27b6c26be8327f97",
-      "size": 2811629
+      "sha256": "223157b9a73dce3803541e98e5c693788df7611ca0eb2544c3d06f9a80ed4196",
+      "size": 2873349
     },
     "UICanvas/interact_story_data/zh_Hans.json": {
       "sha256": "beabce8aac1472c38c5fe20d9f4114906d70854bf836f49481b9b7f4f95994f9",
@@ -17484,16 +17484,16 @@
       "size": 98228
     },
     "UICanvas/job_data/zh_Hans.json": {
-      "sha256": "dcba9fe3fc41e6401b4e3f21f865b7a7fe6e7e664b03c4474ebd8e55c9cc5028",
-      "size": 10521
+      "sha256": "91f8862fa26744ccdfc45186547bf7bcb9395333ace165cb625225af97be93c9",
+      "size": 11569
     },
     "UICanvas/job_weapon_data/zh_Hans.json": {
       "sha256": "d939217d31609c763d31c7179473cef4d431e70258eeeaa1acca826e6489e10b",
       "size": 573
     },
     "UICanvas/login_bonus/zh_Hans.json": {
-      "sha256": "7b8d6c79f3d65bcfdfd605d52dc8a470abdaebcb25f9ebde74ab34d96793c522",
-      "size": 69890
+      "sha256": "00ba976ab50c03b396ddf1b7c1f3573e7554ee5ecdbbd53f69265e97989281c6",
+      "size": 72409
     },
     "UICanvas/login_bonus_cell/zh_Hans.json": {
       "sha256": "05b4052975242da08cda24c2d4db2434231076eea630bcd255b6b552828586c8",
@@ -17512,8 +17512,8 @@
       "size": 12570
     },
     "UICanvas/mission_data/zh_Hans.json": {
-      "sha256": "11a437aa2601929bc99e412e0acf4f7455d05b4d4f90ff55a1c7cea1be6ed13e",
-      "size": 1854372
+      "sha256": "a1c5f930abc369548b249a8cfc63d5c39f416238365114792cd9ea7320ee4ff1",
+      "size": 1864291
     },
     "UICanvas/mission_panel_content/zh_Hans.json": {
       "sha256": "335cb3a05430e4dcd349981a25b7df913bc6009e98cf28997a492d3b93b420ab",
@@ -17532,8 +17532,8 @@
       "size": 2678
     },
     "UICanvas/picturebook_data/zh_Hans.json": {
-      "sha256": "689bf837a53c6dbdc26d6b877426c2a395ce0f72832cd6648be1471150cd47fb",
-      "size": 992272
+      "sha256": "3de0df1ac073bbe912b395f6b76680a8a4a5e34f3f1cee0e41ee00f01be772bf",
+      "size": 1013838
     },
     "UICanvas/pray_ability_data/zh_Hans.json": {
       "sha256": "c65e3a2713646f05a560f4a48693fb03e8784d503963840b02a022d48c899920",
@@ -17548,8 +17548,8 @@
       "size": 893
     },
     "UICanvas/quest_data/zh_Hans.json": {
-      "sha256": "43fd1282cd7dde63ce722e8411754dde3425d66d30471c988759565ca5d09700",
-      "size": 1401334
+      "sha256": "aad3e16d95f714b6bf208f554aeb7bde4b8409fc9539896e70a2e3176fa193ba",
+      "size": 1410318
     },
     "UICanvas/quest_guide_message_data/zh_Hans.json": {
       "sha256": "fc867f23cc83bd161c343458c7ae027767737b13524ca61574ce40ba37c1ed6a",
@@ -17580,20 +17580,20 @@
       "size": 6546
     },
     "UICanvas/shop_data/zh_Hans.json": {
-      "sha256": "29f5de28fb325ebbfc2a6f7f12699f18558abd88c36e1334a2d789cda3818ae5",
-      "size": 984897
+      "sha256": "711c14abf84be64e5b07b45b5aedcaec64d506c4278d74ed197a438073cb6c1f",
+      "size": 1000356
     },
     "UICanvas/shop_guide_message_data/zh_Hans.json": {
       "sha256": "1e636f93fb5dfa00ac93e90b4fb16f67a1f8693ec197bc52ab47906549ae2f29",
       "size": 869
     },
     "UICanvas/shop_tab/zh_Hans.json": {
-      "sha256": "8e0a41a627d700571dbaf9b4193a540b914a7b71a61fe91f13c186d87a9512e0",
-      "size": 30639
+      "sha256": "162d06ccdae00205143139cac55360ca430ff98cc17f725b1e6efc3cadd0e49d",
+      "size": 30892
     },
     "UICanvas/skill_data/zh_Hans.json": {
-      "sha256": "0739605e3e1e6a1d5984084f6f1f78859ab059320c8279598b0daff94c29217d",
-      "size": 261659
+      "sha256": "ad97e7ae89d3dc24a229f965bfa76748274da4a045c128b248be0040b9c7fc4d",
+      "size": 271524
     },
     "UICanvas/sound_voice_data/zh_Hans.json": {
       "sha256": "58a2882b492c23a75424612949ef7eccc149eb966fc7ea59cf7dc313dd285a3a",
@@ -17620,12 +17620,12 @@
       "size": 6225
     },
     "UICanvas/story_data_unit/zh_Hans.json": {
-      "sha256": "c6574c2526c142782442b2a2538924da6c85a5a00b7d8b16e4ad787b8e54b8e1",
-      "size": 58625
+      "sha256": "d796881e91a9fb6e64f6a538a86556616021d88c5f5dad1dc544f92ac9742285",
+      "size": 63239
     },
     "UICanvas/sub_story_data/zh_Hans.json": {
-      "sha256": "7679dde94f4e4bdf48f0cc95f0b2e9513504bc377609b5e72989ef7fa3baff25",
-      "size": 27239
+      "sha256": "fe28f09d5ebaa5945d17e097c413a56d78b86f2e092ca03a30c691335e60ae33",
+      "size": 29280
     },
     "UICanvas/sub_story_tab_data/zh_Hans.json": {
       "sha256": "9db95a59c81bd4ab4eb3465649f0ae95cc82b131bcc65f97df629526a077abfa",
@@ -17648,8 +17648,8 @@
       "size": 27147
     },
     "UICanvas/token_data/zh_Hans.json": {
-      "sha256": "6c9eb7d4bd360bca1b41d36167ac35969ac57dcb4439e7e82d55938908052363",
-      "size": 5433
+      "sha256": "eb4bb9f58c3340d670bd2deab169082d7c2fb36dbdc97b2a543236890f875fed",
+      "size": 5976
     },
     "UICanvas/training_menu/zh_Hans.json": {
       "sha256": "e650bb320ef52344981174992f41ec7b33fde2b150a322d1ece434214a10b779",
@@ -17664,20 +17664,20 @@
       "size": 707
     },
     "UICanvas/tribe_list/zh_Hans.json": {
-      "sha256": "5b0789d6b2aa548cdb7c6383e15c3f667acc88a5921a06a51ce8ee59a3414246",
-      "size": 60603
+      "sha256": "cd05eb3d0cd41811f9a59418d0c877a4616f4c406a06eee8ba5220e7324c602b",
+      "size": 64917
     },
     "UICanvas/ui_text/zh_Hans.json": {
       "sha256": "add636098a85b44f0d552e97ef9ec438c4b1a2c550c506b30e909a269d369d8b",
       "size": 2253904
     },
     "UICanvas/unique_weapon_ability_data/zh_Hans.json": {
-      "sha256": "da1fcd28cb133c2d2dcf3d0ec79967e9c80e56ed5d79450c6b30eb532a60b8bc",
-      "size": 48883
+      "sha256": "dc7ec58bff938ada8d0d53a74f611860f01470325505ed3d7ec642af6813b647",
+      "size": 51713
     },
     "UICanvas/unique_weapon_data/zh_Hans.json": {
-      "sha256": "81a46ec8149d9b5bf13b8d54dc78a59b19ab4d3fd3459dc0627348b63492ef23",
-      "size": 11743
+      "sha256": "517e617afd14ae31e7a43aa29357b94fb6bf96d5edec266eaada358657787d8d",
+      "size": 13208
     },
     "UICanvas/unitcar/zh_Hans.json": {
       "sha256": "b84aa23cf602491431998e61877382ea82d9c9fc0732e37bd3b61abb39736fe3",
@@ -17712,8 +17712,8 @@
       "size": 4265
     },
     "UICanvas/wallet_template/zh_Hans.json": {
-      "sha256": "11a3fe9f2c6b2d4516f0153c4038a3a14e25753b88abf1a7b6dc180fc6b31717",
-      "size": 348642
+      "sha256": "db2557e2b4d2388747a0f252c26eaa7cda44c60cf394e7806eef0d7e0138ce32",
+      "size": 355419
     },
     "UICanvas/weather_list/zh_Hans.json": {
       "sha256": "1bd6f2579e5708730fdf6a2cf22873dc7ea7c3794ee603fecb5e107665a8b02a",
@@ -17724,8 +17724,8 @@
       "size": 150
     },
     "UICanvas/_awaked/zh_Hans.json": {
-      "sha256": "29bb6c7024e92705d6842077a7da50dee048a776221b3c5a7bc980bb455e1619",
-      "size": 856359
+      "sha256": "9fb07d088bb16d14a00c4591c95365c1dfd6404191e2f1bfd9bf3bdd39e82602",
+      "size": 877063
     },
     "UICanvas/_other/zh_Hans.json": {
       "sha256": "dd41242868cc8cf6f77e8307f8a442b0e128272a949e427c913384a63d403cf4",
