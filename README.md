@@ -74,7 +74,38 @@ ManualSyncWithF6 = false     # F6 只重载本地
 
 ---
 
+## 翻译规范（必读）
+
+所有译名、术语、文风、验收流程都在 [`资料库/`](资料库/README.md)，**以后所有翻译以此为准**：
+
+| 文件 | 内容 |
+|---|---|
+| `资料库/01-名词对照表.json` | 人名 374 / 地名 28 / 术语 168，**动笔前必查** |
+| `资料库/02-翻译术语表.md` | 术语表 + 本项目追加（新词、待确认清单） |
+| `资料库/03-翻译风格指南.md` | 标点、称呼、口癖、润色边界、验收清单 |
+| `资料库/05-翻译SOP.md` | 取原文 → 生成提示词 → 翻译 → 验收 → 发布 全流程 |
+| `资料库/tools/` | 验收器、提示词生成器、manifest 重算 |
+
+一条龙命令：
+
+```powershell
+python 资料库/tools/build_ai_prompt.py --items items.json --out prompt.md
+python 资料库/tools/check_translations.py --translations ./translations --baseline ../上一版/translations --baseline-diff
+python 资料库/tools/update_manifest.py --translations ./translations --add-missing
+```
+
+优先级：**译名 > 术语 > 风格**。旧译文不等于正确答案，查表优先。
+
+---
+
 ## 更新记录
+
+**v1.6（2026-12-04）** — 译文全量重整
+- 重合内容改用 Berumic 译本（96,749 条，约占 30.6%），文风统一
+- 12/3 新版本内容**全部人工精翻**：新增 28 个剧情场景 1,164 行 + 400 条界面词（无机翻）
+- 剧情 4,326 个场景 / 166,351 行；界面 100 分类 / 78,956 条；人名 12,962 条；副技能 637 条
+- 译文值统一剥离 `<font>` 标签（1,744 条），修复同一行字号不一
+- 新增 [`资料库/`](资料库/README.md)：译名表 576 条 + 术语/风格规范 + 验收工具
 
 **v1.5（2026-12-03）** — [下载](https://github.com/yu6096516-arch/momusu-zh/releases/tag/v1.5) `MonmusuTD_zh-Hans_v1.5.zip`（58.6 MB）
 - 剧情：主线 / 活动 / 寝室 / 特殊剧情 —— **546 个场景、169,207 行**
