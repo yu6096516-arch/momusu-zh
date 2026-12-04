@@ -157,6 +157,32 @@ def check_manifest(root):
     return errors
 
 
+
+def check_duplicates(root):
+    """同一日文键在多个 UICanvas 文件里译文不一致：插件按目录顺序先读到的那份生效，
+    其余副本全部失效。这是「改了译文却不变」的头号原因。"""
+    ui = os.path.join(root, "UICanvas")
+    if not os.path.isdir(ui):
+        return []
+    occ = {}
+    for cat in sorted(os.listdir(ui)):
+        fp = os.path.join(ui, cat, "zh_Hans.json")
+        if not os.path.exists(fp):
+            continue
+        try:
+            data = load(fp)
+        except Exception:  # noqa: BLE001
+            continue
+        for jp, cn, _bucket in entries_of(data):
+            if isinstance(cn, str):
+                occ.setdefault(jp, []).append((cat, cn))
+    out = []
+    for jp, lst in occ.items():
+        if len({cn for _c, cn in lst}) > 1:
+            out.append((", ".join(sorted({c for c, _ in lst})), jp, lst))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--translations", required=True, help="译文根目录（含 manifest.json）")
@@ -164,6 +190,7 @@ def main():
     ap.add_argument("--baseline-diff", action="store_true", help="只检查新增或改动过的条目（增量模式）")
     ap.add_argument("--strict-keys", action="store_true", help="要求与基线键集合完全一致")
     ap.add_argument("--strict-style", action="store_true", help="文风提醒升级为错误")
+    ap.add_argument("--duplicates", action="store_true", help="额外报告同一日文键在多个 UICanvas 文件里译文不一致的情况")
     ap.add_argument("--max-report", type=int, default=200)
     args = ap.parse_args()
 
@@ -189,6 +216,16 @@ def main():
     if args.strict_style:
         errors.extend(notes)
         notes = []
+
+    if args.duplicates:
+        dups = check_duplicates(root)
+        print("-" * 60)
+        print("重复键审计：同一日文键在多个文件里译文不一致 = %d 组" % len(dups))
+        for cats, jp, lst in dups[: args.max_report]:
+            print("  * %s" % cats)
+            print("    JP: %s" % jp.replace(chr(10), "\\n")[:90])
+            for cat, cn in lst:
+                print("      [%s] %s" % (cat, cn.replace(chr(10), "\\n")[:80]))
 
     print("=" * 60)
     print("检查目录: %s" % root)
