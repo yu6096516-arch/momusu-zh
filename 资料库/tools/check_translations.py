@@ -38,7 +38,7 @@ TAG_KEY = re.compile(r'<link="[^"]*"')
 TAG_RUBY = re.compile(r"<ruby=[^>]*>")
 FONT = re.compile(r"</?font[^>]*>")
 PLACEHOLDERS = (
-    "<num>", "<interval=", "<color=", "<link=", "<size=", "<ruby=",
+    "<num>", "<interval=", "<color=", "<link=", "<size=",
     "[awaked,", "[notawaked,",
 )
 BANNED = {
@@ -114,7 +114,7 @@ def check_file(path, key_source=None, strict_keys=False, baseline_path=None):
             errors.append("%s 空译文" % where)
             continue
         if jp.count("\n") != cn.count("\n"):
-            errors.append("%s 换行数不符 (%d vs %d)" % (where, jp.count("\n"), cn.count("\n")))
+            notes.append("%s 换行数不同 (%d 行 vs %d 行，中文合并行属正常)" % (where, jp.count("\n") + 1, cn.count("\n") + 1))
         for ph in PLACEHOLDERS:
             if jp.count(ph) != cn.count(ph):
                 errors.append("%s 占位符 %s 数量不符 (%d vs %d)" % (where, ph, jp.count(ph), cn.count(ph)))

@@ -17436,7 +17436,7 @@
       "size": 893
     },
     "UICanvas/quest_data/zh_Hans.json": {
-      "sha256": "d284e429c657f855e78e66ebe7545c53da4b1c26842984153f5f69b30085c846",
+      "sha256": "9da250f02c3acff3da56b58ec872781a41607d2e6d31a375b812f989b1edf7f6",
       "size": 1396251
     },
     "UICanvas/quest_guide_message_data/zh_Hans.json": {
@@ -17556,8 +17556,8 @@
       "size": 61033
     },
     "UICanvas/ui_text/zh_Hans.json": {
-      "sha256": "0da0dae6fd33e0c7c6f4f78cb3264504939dc8b17db256718322e1ab105da2de",
-      "size": 2230100
+      "sha256": "9dc1bfe4aba3a5a9d66c2cfc8f1c9c93ec329c2297c554b70975fd5f56409efa",
+      "size": 2230093
     },
     "UICanvas/unique_weapon_ability_data/zh_Hans.json": {
       "sha256": "06612d9453318865e8b78d435abdee29ffa50f1bef3c375d1b3cf6c6bdf4128a",
@@ -17584,8 +17584,8 @@
       "size": 164
     },
     "UICanvas/unit_skill/zh_Hans.json": {
-      "sha256": "558d977c885bea4e42e549916bbfdd39a32d7573fb1c3482c6ba2e0a4650a5ed",
-      "size": 7048948
+      "sha256": "43a232ff072a2f0283a64f920d9acea2661494b95c974b9d444f786055ea7fb1",
+      "size": 7048936
     },
     "UICanvas/unit_skin_data/zh_Hans.json": {
       "sha256": "819d145f31235d4825aa020ae1ead4757425e5ea00d9071798fbb54941380bd7",
@@ -17708,11 +17708,11 @@
       "size": 3585
     },
     "scenarios/活动/新剧情/ev1119011nml/zh_Hans.json": {
-      "sha256": "85b863abb8a7c0efba685823bdb8a9296caa7e3f6bd6f14bd6c78b2f95a26c01",
+      "sha256": "d61a67b678faac9db95abaf9e5cbf318c378e8edaa9ee1bc1d47726de9f33af0",
       "size": 11824
     },
     "scenarios/活动/新剧情/ev1119012nml/zh_Hans.json": {
-      "sha256": "2ae6bbc7bbb018dcf1259fa6828ca7e4363bbe25e83d95225cc44e4ca8d2ef91",
+      "sha256": "7e19a6d6c8342f62cadc2bfe61d7757c1e6596e1c1d02494c224132c40c29dc1",
       "size": 8483
     },
     "scenarios/活动/新剧情/ev1119031nml/zh_Hans.json": {
