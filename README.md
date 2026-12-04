@@ -39,7 +39,7 @@
 
 **第二步：装汉化包**
 
-到 [Releases](https://github.com/yu6096516-arch/momusu-zh/releases/tag/v1.5) 下载 `MonmusuTD_zh-Hans_v1.5.zip`（58.6 MB），
+到 [Releases](https://github.com/yu6096516-arch/momusu-zh/releases/tag/v1.6) 下载 `MonmusuTD_zh-Hans_v1.6.zip`（21.1 MB），
 把里面的 `BepInEx` 文件夹覆盖到游戏根目录即可（已含插件、译文、字体、配置）。
 
 
