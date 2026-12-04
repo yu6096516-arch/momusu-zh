@@ -17344,7 +17344,7 @@
       "size": 15484
     },
     "UICanvas/game_start_loading_image/zh_Hans.json": {
-      "sha256": "9203c3a588d2545ee99b503aeae578531924f44258cbfd47a20812cf670c4aeb",
+      "sha256": "618a5534dee52540efe56eedfcfa9e64aacc36cc9ecd0375c2039ad4a0e3108f",
       "size": 1457
     },
     "UICanvas/general_buff_debuff_data/zh_Hans.json": {
@@ -17584,7 +17584,7 @@
       "size": 164
     },
     "UICanvas/unit_skill/zh_Hans.json": {
-      "sha256": "ca9e3d8d3ca3fa58f66e6c4d7e5dda304e44ec37fb586409655adbe7a5d3658f",
+      "sha256": "b66938c0ad99f4b88825119afdf239b2c631d8aaef32101405907b33583c1939",
       "size": 7049100
     },
     "UICanvas/unit_skin_data/zh_Hans.json": {
