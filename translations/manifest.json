@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-03T16:04:57.886332+00:00",
-  "commit": "v1.6",
+  "generatedAt": "2026-12-04T16:00:10.722548+00:00",
+  "commit": "local",
   "files": {
     "styles.json": {
       "sha256": "37a0c58de409fa0bc748c48cfe1a6f65c50c2cad0fc953e4b7c2431772bd0f5d",
@@ -16683,6 +16683,118 @@
       "sha256": "25e5de5998a794f6b09ba26d776b8c0efe7520cabebb1bb9ea3018df6198107f",
       "size": 7731
     },
+    "scenarios/活动/新剧情/10476a0_nml/zh_Hans.json": {
+      "sha256": "b6d5efca3a75f496d6a6df2b1f83e21236f50e5e8b86ee602122a7a800da79fa",
+      "size": 6109
+    },
+    "scenarios/活动/新剧情/10476a1_r18/zh_Hans.json": {
+      "sha256": "74e880475588277cb53072466f2e66ceb2169c89c69e9cbe4d44c2681055aa60",
+      "size": 14111
+    },
+    "scenarios/活动/新剧情/10476b0_nml/zh_Hans.json": {
+      "sha256": "e6d717a53a12c170174c5e934a2df25ddc4a49ac64e0c6313bd851e1edac6335",
+      "size": 5819
+    },
+    "scenarios/活动/新剧情/10476b1_r18/zh_Hans.json": {
+      "sha256": "7453882ba1e634b4ef963eb1032963520ce422db00370748bf5f3df6086e1911",
+      "size": 13858
+    },
+    "scenarios/活动/新剧情/10479a0_nml/zh_Hans.json": {
+      "sha256": "1abb212fb294e4c51afff4a685e2b5ce762c0c13eb03f93c28a2071a5ab7f3fa",
+      "size": 5922
+    },
+    "scenarios/活动/新剧情/10479a1_r18/zh_Hans.json": {
+      "sha256": "221912b77595b823757831064d7466b380a00ff5a4ae6f97a6186c1d568897ce",
+      "size": 11466
+    },
+    "scenarios/活动/新剧情/10479b0_nml/zh_Hans.json": {
+      "sha256": "02eead3f641eb485f3d589bef93326f3a9bf0e88d6528e1e6be23a1d8c2f2654",
+      "size": 7990
+    },
+    "scenarios/活动/新剧情/10479b1_r18/zh_Hans.json": {
+      "sha256": "f20508180320c369a22209dbf180a19d5e46ca59c9222b7318367223d8a7a8a1",
+      "size": 12182
+    },
+    "scenarios/活动/新剧情/10480a0_nml/zh_Hans.json": {
+      "sha256": "7281f4607d11aa1367446bf597da0ae35ce043b4dbba3113b20011f96aebceeb",
+      "size": 6590
+    },
+    "scenarios/活动/新剧情/10480a1_r18/zh_Hans.json": {
+      "sha256": "eaf2657e8e30226995470c304eaff20605ee497651b0dc95f778b2eedbfa2554",
+      "size": 11092
+    },
+    "scenarios/活动/新剧情/10480b0_nml/zh_Hans.json": {
+      "sha256": "640d7df1434f40d4dd635674e981a094dbd4e8386818e32de760109ef0778b57",
+      "size": 7386
+    },
+    "scenarios/活动/新剧情/10480b1_r18/zh_Hans.json": {
+      "sha256": "907111bcc7098a06b614d562b33f547dda251c5c34d660aab02643f6f97fa41d",
+      "size": 11787
+    },
+    "scenarios/活动/新剧情/10482a0_nml/zh_Hans.json": {
+      "sha256": "19c380e9ce94001fb25e8b81a8c61b148913517c6afac1326cb6fb96bae5627e",
+      "size": 6240
+    },
+    "scenarios/活动/新剧情/10482a1_r18/zh_Hans.json": {
+      "sha256": "68aed046c39e0cc42099c091046ea71516a9b6419efdc7d0242857cc036f009f",
+      "size": 14192
+    },
+    "scenarios/活动/新剧情/10482b0_nml/zh_Hans.json": {
+      "sha256": "22f2b4add58ded6c5ab03a4d04e5bdac0d969d139883ed146dfd5381e721d1fc",
+      "size": 6669
+    },
+    "scenarios/活动/新剧情/10482b1_r18/zh_Hans.json": {
+      "sha256": "270a607a0da5fc21224e5cab51fb30626202d8dc3a2dddd80c6c20ccd1d9442c",
+      "size": 12519
+    },
+    "scenarios/活动/新剧情/10489a0_nml/zh_Hans.json": {
+      "sha256": "63840811faf9537a741f1b147db1c93c4bb029de6bf5a8cc6f39839dd58ff36b",
+      "size": 6286
+    },
+    "scenarios/活动/新剧情/10489a1_r18/zh_Hans.json": {
+      "sha256": "5501bb1e947cebf01d1daecf00b63547f111b934e7bb97213591bb04c040705a",
+      "size": 10728
+    },
+    "scenarios/活动/新剧情/10489b0_nml/zh_Hans.json": {
+      "sha256": "e8eaa5e77ffd4e12622e3db60205ae2f2950111404ef8ef1f439f4f56c8951ab",
+      "size": 4507
+    },
+    "scenarios/活动/新剧情/10489b1_r18/zh_Hans.json": {
+      "sha256": "29d6cab645e8b9cb7cade41039ea5d1e92543bd8d526890f0a094ab9dfd5ad72",
+      "size": 9778
+    },
+    "scenarios/活动/新剧情/eb111902anml/zh_Hans.json": {
+      "sha256": "817fa30a2eeedef535baefda33a436a7218b3a26fc266794f4d842c35e5f360a",
+      "size": 1982
+    },
+    "scenarios/活动/新剧情/eb111902bnml/zh_Hans.json": {
+      "sha256": "b599d2df1d782440d5990c9a8b4794ad4a6e1aac0c793eb7873f6f5502f7e52d",
+      "size": 3585
+    },
+    "scenarios/活动/新剧情/ev1119011nml/zh_Hans.json": {
+      "sha256": "d61a67b678faac9db95abaf9e5cbf318c378e8edaa9ee1bc1d47726de9f33af0",
+      "size": 11824
+    },
+    "scenarios/活动/新剧情/ev1119012nml/zh_Hans.json": {
+      "sha256": "7e19a6d6c8342f62cadc2bfe61d7757c1e6596e1c1d02494c224132c40c29dc1",
+      "size": 8483
+    },
+    "scenarios/活动/新剧情/ev1119031nml/zh_Hans.json": {
+      "sha256": "3a667559e91b2f7919056f29dbba591082dca21253a6a1e9167cdc20fed2ca5e",
+      "size": 6962
+    },
+    "scenarios/活动/新剧情/ev1119032nml/zh_Hans.json": {
+      "sha256": "986a734215803d052fcb31b244ac770308dc028d0064ebda9d7566ca51b34b41",
+      "size": 8613
+    },
+    "scenarios/活动/新剧情/ev1119041nml/zh_Hans.json": {
+      "sha256": "1621f95f4a8833e3ee30246dc3d0a22c7f887dde8fc918e33d7bc4e2f0de5d19",
+      "size": 4375
+    },
+    "scenarios/活动/新剧情/ev1119042nml/zh_Hans.json": {
+      "sha256": "bdc8f94eb05fb58fb2a981a2aaef9b3321cf450b45c78b091d098eaab0f4eb36",
+      "size": 5460
+    },
     "scenarios/活动/犬耳对猫耳+禁忌塔/eb111302anml/zh_Hans.json": {
       "sha256": "b3e7a75b442025394a27f41643bf6469d52cbc3081b8684e95fe58109e8262c1",
       "size": 3672
@@ -17220,8 +17332,8 @@
       "size": 67555
     },
     "UICanvas/ability_data/zh_Hans.json": {
-      "sha256": "150052c980f3d9b40f203d4ed150dd2e2e12c0662a723a130dab6f906d7bafbe",
-      "size": 546671
+      "sha256": "0449a5aa027e6a89a6d8e59ca72e8d4e97ad669c835050dc8495babe612a93cb",
+      "size": 546702
     },
     "UICanvas/additional_login_bonus/zh_Hans.json": {
       "sha256": "6a7b6691f5edfe3b6deaab9f0ab380c844bbbb6d64ec2b777c27cd25119d9baf",
@@ -17288,8 +17400,8 @@
       "size": 3691
     },
     "UICanvas/detail_text_data/zh_Hans.json": {
-      "sha256": "ad5174d06a134ffa2ba50df1ab22076ceb389e8312172f800d47a2ad59d24995",
-      "size": 59942
+      "sha256": "552770e2ffd549baa3dbc507887920ea9cb9e0acc2885643239502b2fc93145a",
+      "size": 60269
     },
     "UICanvas/endless_challenge_buff/zh_Hans.json": {
       "sha256": "569f61c1b044e9e8f97bfb180c475490e4b7fa44117dcd47a126219253286843",
@@ -17436,8 +17548,8 @@
       "size": 893
     },
     "UICanvas/quest_data/zh_Hans.json": {
-      "sha256": "9da250f02c3acff3da56b58ec872781a41607d2e6d31a375b812f989b1edf7f6",
-      "size": 1396251
+      "sha256": "30de320af1ea36a9db7bc0afb2666b8240bd4ff45a6f371163cef26cd0c552de",
+      "size": 1396311
     },
     "UICanvas/quest_guide_message_data/zh_Hans.json": {
       "sha256": "fc867f23cc83bd161c343458c7ae027767737b13524ca61574ce40ba37c1ed6a",
@@ -17476,12 +17588,12 @@
       "size": 869
     },
     "UICanvas/shop_tab/zh_Hans.json": {
-      "sha256": "1dc77f2bb56de6d6b0ec763f125842b16a02a4811d9fa0ad2514151881f34391",
-      "size": 29163
+      "sha256": "25d4793d85d7c1711425eb374abc860dcd3fdf4345584c061014844c0c704f92",
+      "size": 29627
     },
     "UICanvas/skill_data/zh_Hans.json": {
-      "sha256": "904fa04ea5c9c25dc829e805530c2e00dc5c90f95248e90ea59e78eae9bb0ce0",
-      "size": 265616
+      "sha256": "2b77e488a0558fbf89596d87a38b8ad141c145ede033ab3a101a09ecdd59dc7c",
+      "size": 265677
     },
     "UICanvas/sound_voice_data/zh_Hans.json": {
       "sha256": "58a2882b492c23a75424612949ef7eccc149eb966fc7ea59cf7dc313dd285a3a",
@@ -17552,8 +17664,8 @@
       "size": 707
     },
     "UICanvas/tribe_list/zh_Hans.json": {
-      "sha256": "988b2014d6fbd674b4aff4d4e4eeb2a198f77a7b670fbeb90f8be6054c5d98bb",
-      "size": 61033
+      "sha256": "cacf2996e9b365d91ddc8eb2eb91796862cacec4217f77be4d5f12ad3207cfde",
+      "size": 61088
     },
     "UICanvas/ui_text/zh_Hans.json": {
       "sha256": "9dc1bfe4aba3a5a9d66c2cfc8f1c9c93ec329c2297c554b70975fd5f56409efa",
@@ -17612,124 +17724,12 @@
       "size": 150
     },
     "UICanvas/_awaked/zh_Hans.json": {
-      "sha256": "29bb6c7024e92705d6842077a7da50dee048a776221b3c5a7bc980bb455e1619",
-      "size": 856359
+      "sha256": "09680d684b70aeaf8b50c89031774903ab7e93f07193a056df38d49e14c5679a",
+      "size": 876715
     },
     "UICanvas/_other/zh_Hans.json": {
       "sha256": "dd41242868cc8cf6f77e8307f8a442b0e128272a949e427c913384a63d403cf4",
       "size": 545
-    },
-    "scenarios/活动/新剧情/10476a0_nml/zh_Hans.json": {
-      "sha256": "b6d5efca3a75f496d6a6df2b1f83e21236f50e5e8b86ee602122a7a800da79fa",
-      "size": 6109
-    },
-    "scenarios/活动/新剧情/10476a1_r18/zh_Hans.json": {
-      "sha256": "74e880475588277cb53072466f2e66ceb2169c89c69e9cbe4d44c2681055aa60",
-      "size": 14111
-    },
-    "scenarios/活动/新剧情/10476b0_nml/zh_Hans.json": {
-      "sha256": "e6d717a53a12c170174c5e934a2df25ddc4a49ac64e0c6313bd851e1edac6335",
-      "size": 5819
-    },
-    "scenarios/活动/新剧情/10476b1_r18/zh_Hans.json": {
-      "sha256": "7453882ba1e634b4ef963eb1032963520ce422db00370748bf5f3df6086e1911",
-      "size": 13858
-    },
-    "scenarios/活动/新剧情/10479a0_nml/zh_Hans.json": {
-      "sha256": "1abb212fb294e4c51afff4a685e2b5ce762c0c13eb03f93c28a2071a5ab7f3fa",
-      "size": 5922
-    },
-    "scenarios/活动/新剧情/10479a1_r18/zh_Hans.json": {
-      "sha256": "221912b77595b823757831064d7466b380a00ff5a4ae6f97a6186c1d568897ce",
-      "size": 11466
-    },
-    "scenarios/活动/新剧情/10479b0_nml/zh_Hans.json": {
-      "sha256": "02eead3f641eb485f3d589bef93326f3a9bf0e88d6528e1e6be23a1d8c2f2654",
-      "size": 7990
-    },
-    "scenarios/活动/新剧情/10479b1_r18/zh_Hans.json": {
-      "sha256": "f20508180320c369a22209dbf180a19d5e46ca59c9222b7318367223d8a7a8a1",
-      "size": 12182
-    },
-    "scenarios/活动/新剧情/10480a0_nml/zh_Hans.json": {
-      "sha256": "7281f4607d11aa1367446bf597da0ae35ce043b4dbba3113b20011f96aebceeb",
-      "size": 6590
-    },
-    "scenarios/活动/新剧情/10480a1_r18/zh_Hans.json": {
-      "sha256": "eaf2657e8e30226995470c304eaff20605ee497651b0dc95f778b2eedbfa2554",
-      "size": 11092
-    },
-    "scenarios/活动/新剧情/10480b0_nml/zh_Hans.json": {
-      "sha256": "640d7df1434f40d4dd635674e981a094dbd4e8386818e32de760109ef0778b57",
-      "size": 7386
-    },
-    "scenarios/活动/新剧情/10480b1_r18/zh_Hans.json": {
-      "sha256": "907111bcc7098a06b614d562b33f547dda251c5c34d660aab02643f6f97fa41d",
-      "size": 11787
-    },
-    "scenarios/活动/新剧情/10482a0_nml/zh_Hans.json": {
-      "sha256": "19c380e9ce94001fb25e8b81a8c61b148913517c6afac1326cb6fb96bae5627e",
-      "size": 6240
-    },
-    "scenarios/活动/新剧情/10482a1_r18/zh_Hans.json": {
-      "sha256": "68aed046c39e0cc42099c091046ea71516a9b6419efdc7d0242857cc036f009f",
-      "size": 14192
-    },
-    "scenarios/活动/新剧情/10482b0_nml/zh_Hans.json": {
-      "sha256": "22f2b4add58ded6c5ab03a4d04e5bdac0d969d139883ed146dfd5381e721d1fc",
-      "size": 6669
-    },
-    "scenarios/活动/新剧情/10482b1_r18/zh_Hans.json": {
-      "sha256": "270a607a0da5fc21224e5cab51fb30626202d8dc3a2dddd80c6c20ccd1d9442c",
-      "size": 12519
-    },
-    "scenarios/活动/新剧情/10489a0_nml/zh_Hans.json": {
-      "sha256": "63840811faf9537a741f1b147db1c93c4bb029de6bf5a8cc6f39839dd58ff36b",
-      "size": 6286
-    },
-    "scenarios/活动/新剧情/10489a1_r18/zh_Hans.json": {
-      "sha256": "5501bb1e947cebf01d1daecf00b63547f111b934e7bb97213591bb04c040705a",
-      "size": 10728
-    },
-    "scenarios/活动/新剧情/10489b0_nml/zh_Hans.json": {
-      "sha256": "e8eaa5e77ffd4e12622e3db60205ae2f2950111404ef8ef1f439f4f56c8951ab",
-      "size": 4507
-    },
-    "scenarios/活动/新剧情/10489b1_r18/zh_Hans.json": {
-      "sha256": "29d6cab645e8b9cb7cade41039ea5d1e92543bd8d526890f0a094ab9dfd5ad72",
-      "size": 9778
-    },
-    "scenarios/活动/新剧情/eb111902anml/zh_Hans.json": {
-      "sha256": "817fa30a2eeedef535baefda33a436a7218b3a26fc266794f4d842c35e5f360a",
-      "size": 1982
-    },
-    "scenarios/活动/新剧情/eb111902bnml/zh_Hans.json": {
-      "sha256": "b599d2df1d782440d5990c9a8b4794ad4a6e1aac0c793eb7873f6f5502f7e52d",
-      "size": 3585
-    },
-    "scenarios/活动/新剧情/ev1119011nml/zh_Hans.json": {
-      "sha256": "d61a67b678faac9db95abaf9e5cbf318c378e8edaa9ee1bc1d47726de9f33af0",
-      "size": 11824
-    },
-    "scenarios/活动/新剧情/ev1119012nml/zh_Hans.json": {
-      "sha256": "7e19a6d6c8342f62cadc2bfe61d7757c1e6596e1c1d02494c224132c40c29dc1",
-      "size": 8483
-    },
-    "scenarios/活动/新剧情/ev1119031nml/zh_Hans.json": {
-      "sha256": "3a667559e91b2f7919056f29dbba591082dca21253a6a1e9167cdc20fed2ca5e",
-      "size": 6962
-    },
-    "scenarios/活动/新剧情/ev1119032nml/zh_Hans.json": {
-      "sha256": "986a734215803d052fcb31b244ac770308dc028d0064ebda9d7566ca51b34b41",
-      "size": 8613
-    },
-    "scenarios/活动/新剧情/ev1119041nml/zh_Hans.json": {
-      "sha256": "1621f95f4a8833e3ee30246dc3d0a22c7f887dde8fc918e33d7bc4e2f0de5d19",
-      "size": 4375
-    },
-    "scenarios/活动/新剧情/ev1119042nml/zh_Hans.json": {
-      "sha256": "bdc8f94eb05fb58fb2a981a2aaef9b3321cf450b45c78b091d098eaab0f4eb36",
-      "size": 5460
     }
   }
 }
