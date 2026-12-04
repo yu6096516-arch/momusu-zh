@@ -17228,7 +17228,7 @@
       "size": 190
     },
     "UICanvas/attach_ability_data/zh_Hans.json": {
-      "sha256": "b62cceadef767cab73fda1827e4c7b3c53a4cb473a8ad9e599b34dcd315b5ce3",
+      "sha256": "19b4b3c5f21940ac18d67e2877bf9610e92ed7f6bca6784c35e88f1b9248d6e2",
       "size": 71700
     },
     "UICanvas/attr_list/zh_Hans.json": {
@@ -17248,8 +17248,8 @@
       "size": 2650
     },
     "UICanvas/bom_data/zh_Hans.json": {
-      "sha256": "553e8c5176b6451863d67c39d02d90ee3ffdcc9a3d6305f3f378bea2297c40aa",
-      "size": 1186
+      "sha256": "2e93b8590deb4269bc3a2f95cca2981dbf6d804e1c67ad9b2c8d865b64c0d890",
+      "size": 1069
     },
     "UICanvas/bonus_pass_data/zh_Hans.json": {
       "sha256": "9b30b909cec5f5d5c6c25092e04eaf2960b0e70dcbf8ae5cbc337b822f02dd71",
@@ -17296,8 +17296,8 @@
       "size": 667
     },
     "UICanvas/enemydata/zh_Hans.json": {
-      "sha256": "0e980d38c4121c3bc12999f8bfbd80637de194bf6cfd6942b6fa9c4eceb91ae0",
-      "size": 99380
+      "sha256": "9a0014e1a162408813e49c1bd86a677c91ca1af4bd24f1076eb116a684a53edc",
+      "size": 99383
     },
     "UICanvas/enemy_node_ability_data/zh_Hans.json": {
       "sha256": "82e4870b9c51bb562f60ef574a1a7541a75557393de47e0ecbda8dbc55ec3163",
@@ -17324,8 +17324,8 @@
       "size": 5922
     },
     "UICanvas/faq_data/zh_Hans.json": {
-      "sha256": "c64b59ae1d930e471adce909eeaccc3c77b9b4a1cddf5f6ad6a53287641c1523",
-      "size": 85253
+      "sha256": "e7d0ab02d4ab743c7e10fbe41734e57949ea8cb5001333ed370c3b9a95aac7ec",
+      "size": 85250
     },
     "UICanvas/gacha_data/zh_Hans.json": {
       "sha256": "f3ee6a97c33825cf69a7dc446b62e84be3e2bb5bd7457b5f1e49cfdb3b236993",
@@ -17348,19 +17348,19 @@
       "size": 1457
     },
     "UICanvas/general_buff_debuff_data/zh_Hans.json": {
-      "sha256": "17cf492b03cffb9b95791fc8f36407ad4481d8d9982845ef416cd09a58568ef4",
+      "sha256": "bb3cbd2ce28513da8129536343ded16547ba045c8a8218494684d2712f991fb1",
       "size": 5267
     },
     "UICanvas/header_message_data/zh_Hans.json": {
-      "sha256": "56359645103a19c5a26be7ef2f9f5a65e567dbf81d1c3fd3737c73fc8948dca1",
-      "size": 777
+      "sha256": "50c95dd4032428595d63fbf8013cf0aaf3da102e9baba4f6e2f62cda779af0d2",
+      "size": 774
     },
     "UICanvas/help_data/zh_Hans.json": {
-      "sha256": "ccf369f09faf8371a4b5736c4cba430f1b6f0659f794261d05475c9fb8aca089",
+      "sha256": "cff2348348fe2d2953ca5a69a85bc3d62471c3eee735872c147e100bf246ba4c",
       "size": 4295
     },
     "UICanvas/help_window_data/zh_Hans.json": {
-      "sha256": "e8a3076dab3302f734085593012d54316c32f37f93309d6f21bc8e3b3efaf0fe",
+      "sha256": "49a29008fc923acc56fe268b7891f94054763bf2c98014d8822d040e98adc465",
       "size": 2866278
     },
     "UICanvas/interact_story_data/zh_Hans.json": {
@@ -17368,16 +17368,16 @@
       "size": 5871
     },
     "UICanvas/item_template/zh_Hans.json": {
-      "sha256": "a74dc467646ffa941229c6399ec38413b9ec8b1ade52ab77522940e54e68c4c7",
-      "size": 98228
+      "sha256": "3041e4fdb65d017cd68e7560080ddc74cba56c045cf23e241025897e075ff193",
+      "size": 98204
     },
     "UICanvas/job_data/zh_Hans.json": {
-      "sha256": "b6fa4329b34101377709ee559ea1832ac82a8f79085134a3f08572520a180255",
-      "size": 10575
+      "sha256": "25616e861a2f7d05b55f80737c6c3e1a86530bcb01232a618e9fa94ce191a085",
+      "size": 10572
     },
     "UICanvas/job_weapon_data/zh_Hans.json": {
-      "sha256": "d939217d31609c763d31c7179473cef4d431e70258eeeaa1acca826e6489e10b",
-      "size": 573
+      "sha256": "2b4bdfafbb27663c0d24256aae2cefbbbb9cf0648ac2c70a875183eaf4aff392",
+      "size": 579
     },
     "UICanvas/login_bonus/zh_Hans.json": {
       "sha256": "4760e225ef64a8496d66915cbe98f6db24463ed2ce9886c55e83dae59bc5ce7e",
@@ -17392,16 +17392,16 @@
       "size": 309
     },
     "UICanvas/message_data/zh_Hans.json": {
-      "sha256": "20112e494e450447ca845266c60c79a0883157c439ff76da0d69440547317904",
-      "size": 244017
+      "sha256": "9dd5c76b28d5d726378a29039d877aee3b74fee8c1867b566e3fe30c291ed7af",
+      "size": 244054
     },
     "UICanvas/mission_category_collective_data/zh_Hans.json": {
-      "sha256": "7681d8fbebadb53e5f28681790c4a93beb530a975eca39f4ff00e2381a21bd6d",
+      "sha256": "9ff3306cdc671e0a49df01a8e5edaf439b91f2620cdc0e297e3bff658459053b",
       "size": 12570
     },
     "UICanvas/mission_data/zh_Hans.json": {
-      "sha256": "07a07199db2d7f537b0cb3bf2ddb3bbe63b3672d48f22777a601de653b6ce724",
-      "size": 1804804
+      "sha256": "344051a0fcfed60d1c5eccdf6ec3af8157cc6d7d1e434aee76479f55d24ffe03",
+      "size": 1804680
     },
     "UICanvas/mission_panel_content/zh_Hans.json": {
       "sha256": "335cb3a05430e4dcd349981a25b7df913bc6009e98cf28997a492d3b93b420ab",
@@ -17436,7 +17436,7 @@
       "size": 893
     },
     "UICanvas/quest_data/zh_Hans.json": {
-      "sha256": "f798b2e3383da8a21ae7a56b9fde629e09ba5b3778873b28700ad5c201a5fa44",
+      "sha256": "d284e429c657f855e78e66ebe7545c53da4b1c26842984153f5f69b30085c846",
       "size": 1396251
     },
     "UICanvas/quest_guide_message_data/zh_Hans.json": {
@@ -17444,7 +17444,7 @@
       "size": 4695
     },
     "UICanvas/quest_secret_category_table/zh_Hans.json": {
-      "sha256": "47b505999f3d3305652518e5071030d40b2b22f689fe66e03faa388cf62db9bf",
+      "sha256": "47b3ae3569f3de564f702a30c8ccfc42462846fc68454cb5cc44e9b90ee750ae",
       "size": 1307
     },
     "UICanvas/quest_synopsis_message_data/zh_Hans.json": {
@@ -17452,8 +17452,8 @@
       "size": 11641
     },
     "UICanvas/quest_text/zh_Hans.json": {
-      "sha256": "c6e8926cabbfa933cad4c790250eda5444df2190505e6f01bb7a8fb9e752b52f",
-      "size": 4203
+      "sha256": "f86896690d380efec568a2adefe55ae6f2ed78e0a4a8202aac6c562b4435d34e",
+      "size": 4202
     },
     "UICanvas/scenario_cast/zh_Hans.json": {
       "sha256": "976ffd92cc245c4e257d1842a270e3b64fd2467d5e2ae52a869593868a55a63a",
@@ -17468,16 +17468,16 @@
       "size": 6546
     },
     "UICanvas/shop_data/zh_Hans.json": {
-      "sha256": "306d666ba316f03036ee791a38addbccd687de8a0cd2f8b711c66f1aba4c654c",
-      "size": 979123
+      "sha256": "b133a3bb397336d4ea585c3240e8af567aac192992da4ecbdd40b973bf9c8cd4",
+      "size": 979078
     },
     "UICanvas/shop_guide_message_data/zh_Hans.json": {
       "sha256": "1e636f93fb5dfa00ac93e90b4fb16f67a1f8693ec197bc52ab47906549ae2f29",
       "size": 869
     },
     "UICanvas/shop_tab/zh_Hans.json": {
-      "sha256": "bd2a2589ff62a717f522e5eedbd17bd9756c4d2e2715064845cf7f6b4bd8cbee",
-      "size": 29166
+      "sha256": "1dc77f2bb56de6d6b0ec763f125842b16a02a4811d9fa0ad2514151881f34391",
+      "size": 29163
     },
     "UICanvas/skill_data/zh_Hans.json": {
       "sha256": "904fa04ea5c9c25dc829e805530c2e00dc5c90f95248e90ea59e78eae9bb0ce0",
@@ -17544,11 +17544,11 @@
       "size": 23560
     },
     "UICanvas/trait_group_table/zh_Hans.json": {
-      "sha256": "e68dd605003f132b98b9c6a6c08cc7c5ace5b0d61cb3c4930d1808e0c9d17b33",
+      "sha256": "5ffa47f6d0a33fbdcbd74b3d28615ed867011440ebe0a21fabd6a7a61add8bc4",
       "size": 301
     },
     "UICanvas/trait_tag/zh_Hans.json": {
-      "sha256": "67fd3672e602e3fa693ff76d849f32a9314aef8ac6a52d16aba7ecc02ce4349f",
+      "sha256": "eb6e5be0808bcbff3a7257636cd2319edef74bbde1c923fd984bbb00faebb986",
       "size": 707
     },
     "UICanvas/tribe_list/zh_Hans.json": {
@@ -17556,8 +17556,8 @@
       "size": 61033
     },
     "UICanvas/ui_text/zh_Hans.json": {
-      "sha256": "9f049df26830a1ae70b83f6ee4c186271487ead8b5c7f245b87bf0d683527c7c",
-      "size": 2229949
+      "sha256": "0da0dae6fd33e0c7c6f4f78cb3264504939dc8b17db256718322e1ab105da2de",
+      "size": 2230100
     },
     "UICanvas/unique_weapon_ability_data/zh_Hans.json": {
       "sha256": "06612d9453318865e8b78d435abdee29ffa50f1bef3c375d1b3cf6c6bdf4128a",
@@ -17576,16 +17576,16 @@
       "size": 1680317
     },
     "UICanvas/unit_names/zh_Hans.json": {
-      "sha256": "f9294657db98e327e5761858df65a791e33e3c8fe510e1237cd30524eec5a9f1",
-      "size": 83669
+      "sha256": "d9d0661ee5165835677c7ab083696c1d1907c297ccb13b2464f9c656e4dd1c95",
+      "size": 83663
     },
     "UICanvas/unit_rarity/zh_Hans.json": {
       "sha256": "969cf93834845dd2b82790762cbf133278a05e1adef5b13d4b6b53aa87951dfa",
       "size": 164
     },
     "UICanvas/unit_skill/zh_Hans.json": {
-      "sha256": "b66938c0ad99f4b88825119afdf239b2c631d8aaef32101405907b33583c1939",
-      "size": 7049100
+      "sha256": "558d977c885bea4e42e549916bbfdd39a32d7573fb1c3482c6ba2e0a4650a5ed",
+      "size": 7048948
     },
     "UICanvas/unit_skin_data/zh_Hans.json": {
       "sha256": "819d145f31235d4825aa020ae1ead4757425e5ea00d9071798fbb54941380bd7",
@@ -17600,8 +17600,8 @@
       "size": 4265
     },
     "UICanvas/wallet_template/zh_Hans.json": {
-      "sha256": "8baa4a4ada4301e27cc838c04be775d996d8f1f4df87f742261d229d794fec44",
-      "size": 347242
+      "sha256": "6e0b2b6b76b4b1a830835346f77c750367d394eaf1c9b63dfc6448d2b1636cab",
+      "size": 347233
     },
     "UICanvas/weather_list/zh_Hans.json": {
       "sha256": "1bd6f2579e5708730fdf6a2cf22873dc7ea7c3794ee603fecb5e107665a8b02a",
