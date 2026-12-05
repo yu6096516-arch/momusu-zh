@@ -23,7 +23,7 @@
 > 解压到**游戏根目录**（和 `monster_musume_tdx.exe` 同一层），合并覆盖；先启动一次游戏，
 > 等它生成 `BepInEx\interop\`（几十个 dll，几分钟），再装汉化包。
 
-其余都不用装：字体（`alimama`）、薄码（`MonsterMusumeTDMod.dll` 内置 `[Mosaic] EnableSpineMosaicReplacement`）、译文全部随包。
+其余都不用装：字体（`alimama`）、薄码（`MonsterMusumeTDMod.dll` 内置 `[Mosaic] EnableSpineMosaicReplacement`）、译文、性能补丁全部随包。
 
 > ⚠️ 发行包**不能单独用在裸游戏上**：包里只有 `BepInEx\config` 和 `BepInEx\plugins`，缺 `BepInEx\core` 会直接起不来。先装好 BepInEx 6 IL2CPP，再覆盖发行包。
 
@@ -39,8 +39,8 @@
 
 **第二步：装汉化包**
 
-到 [Releases](https://github.com/yu6096516-arch/momusu-zh/releases/tag/v1.6) 下载 `MonmusuTD_zh-Hans_v1.6.zip`（60.3 MB），
-把里面的 `BepInEx` 文件夹覆盖到游戏根目录即可（已含插件、译文、字体、配置）。
+到 [Releases](https://github.com/yu6096516-arch/momusu-zh/releases/tag/v2.0) 下载 `MonmusuTD_zh-Hans_v2.0.zip`（59.4 MB），
+把里面的 `BepInEx` 文件夹覆盖到游戏根目录即可（已含插件、译文、字体、配置、性能补丁）。
 
 
 ---
@@ -71,11 +71,44 @@ ManualSyncWithF6 = false     # F6 只重载本地
 
 ---
 
+## 人物详细页不卡了（v2.0 起自带）
+
+v2.0 的包里多了一个独立插件 `BepInEx\plugins\MMTDPerfPatch\MonsterMusumeTDMod.PerfPatch.dll`，
+**装完即生效，不用配置**。
+
+它治的是这个：原版把一次切页产生的几百条待翻译文本**在同一帧里全部处理完**，
+单条约 5 ms，355 条就是 1.8 秒，画面冻住。补丁改成每帧最多 6 条、单帧最多 20 ms，
+剩下的下一帧继续，翻译一条不丢。
+
+确认它在跑，看 `BepInEx\LogOutput.log`：
+
+```
+[Info   :MonsterMusumeTDMod Perf Patch] PerfPatch 2.0.0 安装完成，命中 2 个调度补丁点
+```
+
+还是有点顿，改 `BepInEx\config\MMTD.PerfPatch.cfg`：
+
+```ini
+[Budget]
+MaxProcessPerFrame = 4       # 越小越顺，译文出得越慢；4=最顺，6=平衡，10=快但会顿
+MaxBatchMilliseconds = 15
+```
+
+不想用它：删掉 `BepInEx\plugins\MMTDPerfPatch\` 整个目录即可，主 DLL 一行没动过。
 
 ---
 
-
 ## 更新记录
+
+**v2.0（2026-12-05）** — 内置性能补丁，人物详细页不再卡
+- 词表沿用 v1.7（317,058 条），一条没改
+- 新增 `MMTDPerfPatch` 调度补丁：帧预算 / 分批扫描 / 描边节流
+- 主插件 `MonsterMusumeTDMod.dll` 与 v1.6、v1.7 逐字节相同，官方更新可直接替换
+- 补丁源码在 [`source/PerfPatch/`](source/PerfPatch/)
+
+**v1.7（2026-12-05）** — 补 12/3 新角色漏翻
+- 名字牌 / 技能名 / 特性名 / 解析后形态共 +97 条，词条 316,961 → 317,058
+- `names` 12,962 → 12,968，`unit_names` 816 → 822，`_awaked` 4,403 → 4,468
 
 **v1.6（2026-12-04）** — 译文全量重整
 
