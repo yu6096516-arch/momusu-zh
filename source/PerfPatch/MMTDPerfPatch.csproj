@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    MMTD.PerfPatch —— 魔物娘TD 汉化插件的调度性能补丁（独立插件，不修改主 DLL）。
+
+    构建前把 BepInExDir 指向你的游戏根目录，或者直接改下面的默认值：
+
+        dotnet build -c Release -p:BepInExDir="D:\games\mnms_td"
+
+    需要的东西全部来自游戏自己的 BepInEx 安装：
+      <BepInExDir>\BepInEx\core\      BepInEx 运行时 + 0Harmony + Il2CppInterop
+      <BepInExDir>\BepInEx\interop\   Il2CppInterop 生成的游戏程序集
+
+    编译产物会自动复制到 <BepInExDir>\BepInEx\plugins\MMTDPerfPatch\。
+  -->
+  <PropertyGroup>
+    <BepInExDir Condition="'$(BepInExDir)' == ''">C:\mnms_td_r18</BepInExDir>
+    <AssemblyName>MonsterMusumeTDMod.PerfPatch</AssemblyName>
+    <TargetFramework>net6.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <DebugType>none</DebugType>
+    <Optimize>true</Optimize>
+    <Deterministic>true</Deterministic>
+    <NoWarn>CS0436;CS8632</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="BepInEx.Core"><HintPath>$(BepInExDir)\BepInEx\core\BepInEx.Core.dll</HintPath></Reference>
+    <Reference Include="BepInEx.Unity.IL2CPP"><HintPath>$(BepInExDir)\BepInEx\core\BepInEx.Unity.IL2CPP.dll</HintPath></Reference>
+    <Reference Include="BepInEx.Unity.Common"><HintPath>$(BepInExDir)\BepInEx\core\BepInEx.Unity.Common.dll</HintPath></Reference>
+    <Reference Include="0Harmony"><HintPath>$(BepInExDir)\BepInEx\core\0Harmony.dll</HintPath></Reference>
+    <Reference Include="Il2CppInterop.Runtime"><HintPath>$(BepInExDir)\BepInEx\core\Il2CppInterop.Runtime.dll</HintPath></Reference>
+    <Reference Include="Il2CppInterop.Common"><HintPath>$(BepInExDir)\BepInEx\core\Il2CppInterop.Common.dll</HintPath></Reference>
+    <Reference Include="Il2Cppmscorlib"><HintPath>$(BepInExDir)\BepInEx\interop\Il2Cppmscorlib.dll</HintPath></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(BepInExDir)\BepInEx\interop\UnityEngine.CoreModule.dll</HintPath></Reference>
+    <Reference Include="UnityEngine.UIModule"><HintPath>$(BepInExDir)\BepInEx\interop\UnityEngine.UIModule.dll</HintPath></Reference>
+    <Reference Include="UnityEngine.UI"><HintPath>$(BepInExDir)\BepInEx\interop\UnityEngine.UI.dll</HintPath></Reference>
+    <Reference Include="Unity.TextMeshPro"><HintPath>$(BepInExDir)\BepInEx\interop\Unity.TextMeshPro.dll</HintPath></Reference>
+  </ItemGroup>
+  <Target Name="DeployToGame" AfterTargets="Build" Condition="Exists('$(BepInExDir)\BepInEx\plugins')">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(BepInExDir)\BepInEx\plugins\MMTDPerfPatch" ContinueOnError="true" />
+  </Target>
+</Project>
