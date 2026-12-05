@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-04T16:00:10.722548+00:00",
+  "generatedAt": "2026-12-05T06:22:56.488813+00:00",
   "commit": "local",
   "files": {
     "styles.json": {
@@ -8,8 +8,8 @@
       "size": 37812
     },
     "names/zh_Hans.json": {
-      "sha256": "dfa5c0e049666f49200e15042145af3b30032c42ffd64592b595a4995a0332a9",
-      "size": 777088
+      "sha256": "8f5cbd087e7bcdc84408626af62845b3ed0fe4628a42269c1a6cb746ef29a876",
+      "size": 777309
     },
     "scenarios/261024/eb111601anml/zh_Hans.json": {
       "sha256": "60d292ba3e5b8166a7e3c3997050fce685f0fe5a5e12850fdf34e634b27d715e",
@@ -17688,8 +17688,8 @@
       "size": 1680317
     },
     "UICanvas/unit_names/zh_Hans.json": {
-      "sha256": "d9d0661ee5165835677c7ab083696c1d1907c297ccb13b2464f9c656e4dd1c95",
-      "size": 83663
+      "sha256": "6d60a721bb2eada2bd29f71cc522c2231dedbf3b216d2665cf435edcf8ba7186",
+      "size": 84012
     },
     "UICanvas/unit_rarity/zh_Hans.json": {
       "sha256": "969cf93834845dd2b82790762cbf133278a05e1adef5b13d4b6b53aa87951dfa",
