@@ -341,6 +341,16 @@ function monmusuCnCreateBridge() {
   var getTransform = null, getParent = null, getName = null;
   var pathState = 'idle';       // idle | ok | broken
   var owner = 0;                // component announcing itself to the UI path
+  /* Escape hatch for a screen that still stalls: with
+       localStorage.setItem('monmusu_cn.uiPath', '0'); location.reload()
+     hierarchy paths are never rebuilt, so only the global / path-free tables are
+     used.  Some widgets fall back to Japanese, but a page that used to hang
+     stays responsive.  Remove the key to restore. */
+  var uiPathEnabled = true;
+  try {
+    var uiPathOv = (typeof localStorage !== 'undefined') ? localStorage.getItem('monmusu_cn.uiPath') : null;
+    if (uiPathOv === '0' || uiPathOv === 'off') uiPathEnabled = false;
+  } catch (e0) { /* private mode / no storage */ }
   var inUi = false;             // re-entrancy guard
   var lastResult = { src: null, tr: '' };
   var lastUi = { src: null, tr: '', n: 0 };
@@ -352,8 +362,8 @@ function monmusuCnCreateBridge() {
   };
   var uiStats = {
     ownerCalls: 0, probes: 0, hits: 0, misses: 0, fills: 0, stale: 0,
-    pathWalks: 0, pathHits: 0, noPath: 0, broken: 0, skipped: 0, errors: 0,
-    fontLogged: 0
+    pathWalks: 0, pathCached: 0, pathHits: 0, noPath: 0, broken: 0,
+    skipped: 0, errors: 0, fontLogged: 0
   };
   var wasmExports = null;       // exported helpers (monmusu_cn_alloc)
 
@@ -493,11 +503,26 @@ function monmusuCnCreateBridge() {
     return false;
   }
 
+  /* One DataView per ArrayBuffer instance.  WebAssembly.Memory.grow replaces the
+     buffer, so the identity is checked instead of assumed.  Every string read
+     used to allocate a fresh view; populating a character detail screen performs
+     several thousand of them, and the allocations alone show up as jank. */
+  var memView = null, memViewBuf = null;
+
+  function view() {
+    if (!mem) return null;
+    if (memViewBuf !== mem.buffer) {
+      memViewBuf = mem.buffer;
+      memView = new DataView(memViewBuf);
+    }
+    return memView;
+  }
+
   function readSource(p) {
     if (!mem || !p) return null;
     var buf = mem.buffer, len = buf.byteLength;
     if (p < 1024 || p + 12 > len) return null;
-    var v = new DataView(buf);
+    var v = view();
     var n = v.getUint32(p + 8, true);          /* Il2CppString.length @ +8 */
     if (n === 0 || n > MAX_UNITS) return null;
     var base = p + 12;                          /* chars @ +12 */
@@ -516,7 +541,7 @@ function monmusuCnCreateBridge() {
     if (!mem || !dst) return false;
     var buf = mem.buffer;
     if (dst < 1024 || dst + s.length * 2 > buf.byteLength) return false;
-    var v = new DataView(buf);
+    var v = view();
     for (var i = 0; i < s.length; i++) v.setUint16(dst + 2 * i, s.charCodeAt(i), true);
     return true;
   }
@@ -560,12 +585,31 @@ function monmusuCnCreateBridge() {
   function alive(p) {
     if (!p || !mem || OFF_CACHED_PTR === null) return false;
     if (p < 1024 || p + OFF_CACHED_PTR + 4 > mem.buffer.byteLength) return false;
-    return new DataView(mem.buffer).getUint32(p + OFF_CACHED_PTR, true) !== 0;
+    return view().getUint32(p + OFF_CACHED_PTR, true) !== 0;
   }
 
   /* Walk to the scene root and join the object names, leaf last.  Any doubt
      about a single segment aborts the whole path: a partial path would match
-     the wrong rule, which is worse than not translating. */
+     the wrong rule, which is worse than not translating.
+
+     A component's hierarchy does not change while it lives, and the character
+     detail screen asks for the same component's path again on every value tick,
+     so the answer is cached per component.  The transform pointer is the
+     ownership check: a pooled component comes back with a different transform,
+     which invalidates the entry.  Without this every repaint re-walked the whole
+     graph - one native call plus one string read per ancestor. */
+  var pathCache = new Map();          // comp -> { xf, path }
+  var PATH_CACHE_MAX = 1024;
+
+  function rememberPath(comp, xf, path) {
+    if (!path) return path;
+    if (pathCache.size >= PATH_CACHE_MAX) {
+      pathCache.delete(pathCache.keys().next().value);
+    }
+    pathCache.set(comp, { xf: xf, path: path });
+    return path;
+  }
+
   function buildPath(comp) {
     if (!resolveGetters()) return '';
     if (!alive(comp)) { uiStats.noPath++; return ''; }
@@ -573,6 +617,10 @@ function monmusuCnCreateBridge() {
     try { t = getTransform(comp, 0) | 0; } catch (e) { pathState = 'broken'; uiStats.broken++; return ''; }
     if (!t) { uiStats.noPath++; return ''; }
 
+    var cached = pathCache.get(comp);
+    if (cached && cached.xf === t) { uiStats.pathCached++; return cached.path; }
+
+    var t0 = t;
     var segs = [], depth = 0;
     while (t) {
       if (++depth > MAX_DEPTH) { uiStats.noPath++; return ''; }
@@ -588,7 +636,7 @@ function monmusuCnCreateBridge() {
     }
     segs.reverse();
     uiStats.pathWalks++;
-    return uiIndex.normalizePath(segs.join('/'));
+    return rememberPath(comp, t0, uiIndex.normalizePath(segs.join('/')));
   }
 
   /* One-entry memo: TMP calls set_text and SetText back to back for the same
@@ -608,14 +656,16 @@ function monmusuCnCreateBridge() {
 
   function resolveUi(src, comp) {
     if (!uiIndex) return '';
-    var path = (comp && pathState !== 'broken')
+    var path = (uiPathEnabled && comp && pathState !== 'broken')
       ? function () { return pathFor(comp, src); }
       : null;
     var st = uiIndex.stats || null;
     /* Snapshot the path counters before the lookup: on a miss the delta tells
        *where* it died (never a path key / no hierarchy path / no usable rule),
-       which is the difference between an index bug and a runtime path bug. */
-    var before = st ? [st.pathLookups, st.pathResolved, st.pathBorrowed] : null;
+       which is the difference between an index bug and a runtime path bug.
+       Only when a trace is actually being recorded - this used to allocate a
+       three-element array for every UI string on screen. */
+    var before = (uiTraceOn && st) ? [st.pathLookups, st.pathResolved, st.pathBorrowed] : null;
     var t = uiIndex.lookupLazy(src, path);
     if (uiTraceOn) {
       var p = '';
@@ -652,7 +702,7 @@ function monmusuCnCreateBridge() {
 
   function u32(p) {
     if (!mem || !p || p < 1024 || p + 4 > mem.buffer.byteLength) return 0;
-    return new DataView(mem.buffer).getUint32(p, true);
+    return view().getUint32(p, true);
   }
 
   function describeFontAsset(p) {
@@ -704,9 +754,9 @@ function monmusuCnCreateBridge() {
     var klass = klassNameOf(p);
     if (!/^(TextMeshProUGUI|TextMeshPro|TMP_Text)$/.test(klass))
       return { component: p, error: 'unverified TMP class: ' + klass };
-    var view = new DataView(mem.buffer);
+    var dv = view();
     function f(offset) {
-      var n = view.getFloat32(p + offset, true);
+      var n = dv.getFloat32(p + offset, true);
       return isFinite(n) ? n : null;
     }
     var info = u32(p + 0x2a0), face = u32(p + OFF_TEXT_FONTASSET);
@@ -726,9 +776,9 @@ function monmusuCnCreateBridge() {
     };
     if (face && face + 0x80 < mem.buffer.byteLength && klassNameOf(face) === 'TMP_FontAsset') {
       out.faceInfo = {
-        pointSize: view.getInt32(face + 0x38, true), scale: view.getFloat32(face + 0x3c, true),
-        lineHeight: view.getFloat32(face + 0x44, true), ascent: view.getFloat32(face + 0x48, true),
-        descent: view.getFloat32(face + 0x58, true), padding: u32(face + 0xb8)
+        pointSize: dv.getInt32(face + 0x38, true), scale: dv.getFloat32(face + 0x3c, true),
+        lineHeight: dv.getFloat32(face + 0x44, true), ascent: dv.getFloat32(face + 0x48, true),
+        descent: dv.getFloat32(face + 0x58, true), padding: u32(face + 0xb8)
       };
     }
     if (info && info + 0x44 < mem.buffer.byteLength && klassNameOf(info) === 'TMP_TextInfo') {
@@ -2236,9 +2286,9 @@ function monmusuCnCreateBridge() {
     uiProbe: function (comp) {
       var c = comp || owner;
       if (!c) return '';
-      var p = buildPath(c);
       uiMemo.owner = 0; uiMemo.src = null; uiMemo.path = null;
-      return p;
+      pathCache.delete(c);              // diagnostics must re-walk, not read the cache
+      return buildPath(c);
     },
     /* resolves a string through the UI index using the live component path */
     uiLookup: function (src, comp) {

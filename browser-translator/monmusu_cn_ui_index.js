@@ -33,15 +33,34 @@
 
   var LAYOUT_TAG = /<\/?(?:cspace|indent|line-indent|line-height|margin|scale|pos|voffset|mspace|space|size)(?:=(?:<num>|<ex>|[^>])*)?>/gi;
 
+  /* Both normalisers are pure functions of their input and are called for every
+     single UI string.  On a screen with a hundred text nodes the same handful of
+     literals repeat, so the answer is memoised; the regex only runs on the
+     distinct strings.  Shared across index instances because the functions are
+     stateless, and bounded so a long session cannot grow without limit. */
+  var PLAIN_MAX = 8192;
+  var STRIP_CACHE = new Map();
+  var NORM_CACHE = new Map();
+
+  function memo(cache, key, value) {
+    if (cache.size >= PLAIN_MAX) cache.delete(cache.keys().next().value);
+    cache.set(key, value);
+    return value;
+  }
+
   function stripLayoutTags(value) {
     if (!value || value.indexOf('<') < 0) return value || '';
-    return value.replace(LAYOUT_TAG, '');
+    var hit = STRIP_CACHE.get(value);
+    if (hit !== undefined) return hit;
+    return memo(STRIP_CACHE, value, value.replace(LAYOUT_TAG, ''));
   }
 
   function normalizeSubSkillKey(value) {
     if (!value || (value.indexOf('\r') < 0 && value.indexOf('\\') < 0)) return value || '';
-    return value.replace(/\r\n/g, '\n').replace(/\r/g, '\n')
-                .replace(/\\r\\n/g, '\n').replace(/\\n/g, '\n');
+    var hit = NORM_CACHE.get(value);
+    if (hit !== undefined) return hit;
+    return memo(NORM_CACHE, value, value.replace(/\r\n/g, '\n').replace(/\r/g, '\n')
+                .replace(/\\r\\n/g, '\n').replace(/\\n/g, '\n'));
   }
 
   function containsJapanese(value) {
@@ -69,10 +88,15 @@
     return out.join('/');
   }
 
-  /* UiStylePolicy.PathContains: segment-aligned substring search. */
-  function pathContains(fullPath, rulePath) {
-    if (!fullPath || !rulePath) return false;
-    var f = fullPath.toLowerCase(), r = rulePath.toLowerCase();
+  /* UiStylePolicy.PathContains: segment-aligned substring search.
+
+     The hot caller walks every path table for every UI string, so it hands in
+     strings that were already lowercased once (fullPath) and lowercased once
+     per rule at build time (rulePath).  toLowerCase() inside this loop used to
+     allocate a fresh copy of the whole hierarchy path 174 times per text node,
+     which is exactly the "character detail page feels stuck" profile. */
+  function pathContainsLower(f, r) {
+    if (!f || !r) return false;
     if (f === r) return true;
     var from = 0, limit = f.length - r.length;
     while (from <= limit) {
@@ -87,16 +111,25 @@
     return false;
   }
 
-  /* TranslationManager.PathContainsSegmentSequence */
-  function pathMatches(fullPath, rulePath) {
-    if (pathContains(fullPath, rulePath)) return true;
-    // a child prefab populated before SetParent: fullPath is a suffix of rulePath
+  function pathContains(fullPath, rulePath) {
     if (!fullPath || !rulePath) return false;
-    if (fullPath.length >= rulePath.length || fullPath.indexOf('/') <= 0) return false;
-    var tail = rulePath.toLowerCase();
-    var suffix = '/' + fullPath.toLowerCase();
-    return tail.length > suffix.length &&
-           tail.substring(tail.length - suffix.length) === suffix;
+    return pathContainsLower(fullPath.toLowerCase(), rulePath.toLowerCase());
+  }
+
+  /* TranslationManager.PathContainsSegmentSequence (lowercased arguments) */
+  function pathMatchesLower(f, r) {
+    if (pathContainsLower(f, r)) return true;
+    // a child prefab populated before SetParent: fullPath is a suffix of rulePath
+    if (!f || !r) return false;
+    if (f.length >= r.length || f.indexOf('/') <= 0) return false;
+    var suffix = '/' + f;
+    return r.length > suffix.length &&
+           r.substring(r.length - suffix.length) === suffix;
+  }
+
+  function pathMatches(fullPath, rulePath) {
+    if (!fullPath || !rulePath) return false;
+    return pathMatchesLower(fullPath.toLowerCase(), rulePath.toLowerCase());
   }
 
   function leafOf(path) {
@@ -232,9 +265,14 @@
     var tables = [];
     for (var i = 0; i < doc.pathTables.length; i++) {
       var raw = doc.pathTables[i];
+      var low = raw.p.toLowerCase();
       tables.push({
         path: raw.p,
-        lower: raw.p.toLowerCase(),
+        lower: low,
+        /* pre-split once: the tail-borrowing scan needs the segments for every
+           rule on every lookup, and splitting there allocated 174 arrays per
+           text node */
+        segs: low.split('/'),
         exact: toMap(S, raw.exact),
         stripped: toMap(S, raw.stripped || []),
         num: compileTemplates(S, raw.num || [])
@@ -262,6 +300,20 @@
 
     // first literal of every path-scoped template, for the gate above
     var pathNumHeads = [], pathNumHeadless = false, seenHead = {};
+    /* Bucketed by first character.  The gate runs for every string that carries
+       a digit, and a text node full of "Lv.100 / 12/30" used to walk all 143
+       heads per probe.  A bucket makes that one Map hit plus a couple of
+       startsWith tests. */
+    var pathNumHeadByChar = new Map();
+    function addPathHead(h) {
+      if (seenHead[h]) return;
+      seenHead[h] = 1;
+      pathNumHeads.push(h);
+      var c = h.charAt(0);
+      var bucket = pathNumHeadByChar.get(c);
+      if (!bucket) { bucket = []; pathNumHeadByChar.set(c, bucket); }
+      bucket.push(h);
+    }
     for (var ti = 0; ti < tables.length; ti++) {
       var nt = tables[ti].num;
       if (!nt || !nt.size) continue;
@@ -275,9 +327,7 @@
              lookupPath().  The gate already requires a digit in the probe and
              the final match is still an anchored regex, so admitting short
              heads costs a few extra path walks, never a wrong translation. */
-          if (seenHead[h]) continue;
-          seenHead[h] = 1;
-          pathNumHeads.push(h);
+          addPathHead(h);
         }
       });
       if (nt.headless.length) pathNumHeadless = true;
@@ -301,19 +351,25 @@
     /* ordered candidate tables for a runtime hierarchy path (longest first) */
     var MIN_TAIL = 4;      // segments that must agree before a rule is borrowed
 
-    function sharedTail(a, b) {
-      var A = a.toLowerCase().split('/'), B = b.toLowerCase().split('/');
+    function sharedTailSeg(A, B) {
       var n = 0;
       while (n < A.length && n < B.length &&
              A[A.length - 1 - n] === B[B.length - 1 - n]) n++;
       return n;
     }
 
-    function matchTables(fullPath) {
-      if (!fullPath) return null;
+    /* fullPath -> candidate tables (or null).  The answer depends only on the
+       path string, and a screenful of text nodes shares whole subtrees, so this
+       turns the per-text O(pathTables) scan into one Map hit.  `borrowed` is a
+       flag on the array so the counter below still increments per call. */
+    var TABLE_CACHE_MAX = 4096;
+    var tableCache = new Map();
+
+    function computeTables(fullPath) {
+      var f = fullPath.toLowerCase();
       var out = null;
       for (var i = 0; i < tables.length; i++) {
-        if (pathMatches(fullPath, tables[i].path)) {
+        if (pathMatchesLower(f, tables[i].lower)) {
           if (!out) out = [];
           out.push(tables[i]);
         }
@@ -328,16 +384,31 @@
          name fell back to Japanese.  Borrow the rule whose *tail* is identical,
          longest first, and only when exactly one rule wins - an ambiguous tail
          is left alone rather than guessed. */
+      var A = f.split('/');
       var best = 0, picked = null, tie = false;
       for (var j = 0; j < tables.length; j++) {
-        var n = sharedTail(fullPath, tables[j].path);
+        var n = sharedTailSeg(A, tables[j].segs);
         if (n < MIN_TAIL) continue;
         if (n > best) { best = n; picked = [tables[j]]; tie = false; }
         else if (n === best) { picked.push(tables[j]); tie = true; }
       }
       if (!picked || tie) return null;
-      stats.pathBorrowed++;
+      picked.borrowed = true;
       return picked;
+    }
+
+    function matchTables(fullPath) {
+      if (!fullPath) return null;
+      var out = tableCache.get(fullPath);
+      if (out === undefined) {
+        out = computeTables(fullPath);
+        if (tableCache.size >= TABLE_CACHE_MAX) {
+          tableCache.delete(tableCache.keys().next().value);
+        }
+        tableCache.set(fullPath, out);
+      }
+      if (out && out.borrowed) stats.pathBorrowed++;
+      return out;
     }
 
     function lookupPath(source, stripped, list) {
@@ -369,6 +440,27 @@
 
     /* Could any path table answer this exact string?  Only then is the
        hierarchy path worth computing. */
+    var NUMHEADLESS_RE = /^[+\\-−＋0-9０-９]/;
+
+    function hasDigit(s) {
+      for (var i = 0; i < s.length; i++) {
+        var c = s.charCodeAt(i);
+        if ((c >= 48 && c <= 57) || (c >= 0xff10 && c <= 0xff19)) return true;
+      }
+      return false;
+    }
+
+    function headBucketHit(p) {
+      if (!p || !hasDigit(p)) return false;
+      var bucket = pathNumHeadByChar.get(p.charAt(0));
+      if (bucket) {
+        for (var i = 0; i < bucket.length; i++) {
+          if (p.lastIndexOf(bucket[i], 0) === 0) return true;
+        }
+      }
+      return pathNumHeadless && NUMHEADLESS_RE.test(p);
+    }
+
     function couldMatchPath(source, normalized, stripped) {
       if (pathKeys.has(source)) return true;
       if (normalized !== source && pathKeys.has(normalized)) return true;
@@ -380,19 +472,124 @@
          description that arrives with CRLF ends its first line in \r\n, so
          startsWith(head) fails on the raw string even though the normalised
          form matches. */
-      if (pathNumHeads.length || pathNumHeadless) {
-        var probes = [source];
-        if (normalized && normalized !== source) probes.push(normalized);
-        if (stripped && stripped !== source) probes.push(stripped);
-        for (var p = 0; p < probes.length; p++) {
-          if (!/[0-9０-９]/.test(probes[p])) continue;
-          for (var i = 0; i < pathNumHeads.length; i++) {
-            if (probes[p].lastIndexOf(pathNumHeads[i], 0) === 0) return true;
+      if (!pathNumHeadByChar.size && !pathNumHeadless) return false;
+      if (headBucketHit(source)) return true;
+      if (normalized && normalized !== source && headBucketHit(normalized)) return true;
+      if (stripped && stripped !== source && headBucketHit(stripped)) return true;
+      return false;
+    }
+
+    /* Result cache for the lookups that cannot depend on the hierarchy path:
+       the path branch is only reachable when couldMatchPath() agreed, so when it
+       did not, the answer is a pure function of the source string.  A character
+       detail screen re-sets the same few hundred literals on every repaint and
+       on every number tick, and each of those used to rewalk the global map,
+       both template tables and the sub-skill / name tables. */
+    var PLAIN_CACHE_MAX = 20000;
+    var plainCache = new Map();
+
+    function bodyResult(v, rule) { return { v: v, r: rule }; }
+
+    var TRIM_TAIL_RE = /[ \t\r\n\u3000]+$/;
+
+    function trimTail(s) {
+      if (!s) return s;
+      var c = s.charCodeAt(s.length - 1);
+      /* fast reject: the regex only matters when the string really ends in
+         whitespace, which is rare compared with how often this runs */
+      if (c !== 32 && c !== 9 && c !== 10 && c !== 13 && c !== 0x3000) return s;
+      return s.replace(TRIM_TAIL_RE, '');
+    }
+
+    /* The trim retry at the bottom of lookupBody is the only branch that can
+       still reach a path rule after the gate said no for the raw string.  A
+       cached answer therefore has to be path-independent, which means the
+       trimmed core must be path-free as well - otherwise a miss recorded while
+       no hierarchy was available would poison the cache for the same string on
+       a component that does have one. */
+    function trimCouldReachPath(source) {
+      var core = trimTail(source);
+      if (!core || core === source) return false;
+      return couldMatchPath(core, normalizeSubSkillKey(core), stripLayoutTags(core));
+    }
+
+    function lookupBody(source, getPath, stripped, normalized, pathPossible, noTrim) {
+      if (pathPossible) {
+        stats.pathLookups++;
+        var full;
+        try { full = normalizePath(getPath() || ''); } catch (e) { full = ''; }
+        if (full) {
+          stats.pathResolved++;
+          var list = matchTables(full);
+          var hit = lookupPath(source, stripped, list);
+          if (!hit && normalized !== source) {
+            hit = lookupPath(normalized, stripLayoutTags(normalized), list);
           }
-          if (pathNumHeadless && /^[+\\-−＋0-9０-９]/.test(probes[p])) return true;
+          if (hit) { stats.hits++; stats.pathHits++; stats.lastRule = 'path'; return bodyResult(hit, 'path'); }
         }
       }
-      return false;
+
+      var v = global.get(source);
+      if (v) { stats.hits++; stats.lastRule = 'global'; return bodyResult(v, 'global'); }
+      if (normalized !== source) {
+        v = global.get(normalized);
+        if (v) { stats.hits++; stats.lastRule = 'global'; return bodyResult(v, 'global'); }
+      }
+      if (stripped && stripped !== source) {
+        v = global.get(stripped) || globalStripped.get(stripped);
+        if (v) { stats.hits++; stats.lastRule = 'global-stripped'; return bodyResult(v, 'global-stripped'); }
+      }
+      v = globalStripped.get(source);
+      if (v) { stats.hits++; stats.lastRule = 'global-stripped'; return bodyResult(v, 'global-stripped'); }
+
+      /* sub-skills sit exactly where the author puts _subSkills in
+         TryTranslateUiTextCore: after _uiTexts, before _names. */
+      v = subSkills.get(source);
+      if (v) { stats.hits++; stats.subSkillHits++; stats.lastRule = 'sub'; return bodyResult(v, 'sub'); }
+      if (normalized !== source) {
+        v = subSkills.get(normalized);
+        if (v) { stats.hits++; stats.subSkillHits++; stats.lastRule = 'sub'; return bodyResult(v, 'sub'); }
+      }
+      if (stripped && stripped !== source) {
+        v = subSkills.get(stripped) || subSkillsStripped.get(stripped);
+        if (v) { stats.hits++; stats.subSkillHits++; stats.lastRule = 'sub'; return bodyResult(v, 'sub'); }
+      }
+      v = subSkillsStripped.get(source);
+      if (v) { stats.hits++; stats.subSkillHits++; stats.lastRule = 'sub'; return bodyResult(v, 'sub'); }
+
+      v = names.get(source) || (normalized !== source ? names.get(normalized) : null);
+      if (v) { stats.hits++; stats.lastRule = 'name'; return bodyResult(v, 'name'); }
+
+      /* dynamic descriptions last, so an exact row always beats a template */
+      v = matchTemplates(numGlobal, source) || matchTemplates(numSub, source);
+      if (!v && stripped && stripped !== source) {
+        v = matchTemplates(numGlobal, stripped) || matchTemplates(numSub, stripped);
+      }
+      /* CRLF / escaped-newline variants: the corpus keys use \n, a description
+         built on the Windows side of the engine can arrive with \r\n.  Same
+         text, so try the normalised form before giving up. */
+      if (!v && normalized !== source) {
+        v = matchTemplates(numGlobal, normalized) || matchTemplates(numSub, normalized);
+      }
+      if (v) { stats.hits++; stats.numHits++; stats.lastRule = 'template'; return bodyResult(v, 'template'); }
+
+      /* Last resort: the runtime string sometimes carries trailing spaces or
+         newlines that the corpus key does not have - the prefab ships both
+         "ブロック数" and "ブロック数\n", and "サブスキルがありません\r" exists
+         too.  Trimming is only a lookup convenience: the trailing whitespace is
+         put back, so layout is unchanged.  Never applied when the whole string
+         is whitespace. */
+      if (!noTrim) {
+        var core = trimTail(source);
+        if (core && core !== source) {
+          var trimmed = lookupLazy(core, getPath, true);
+          if (trimmed) { stats.lastRule = 'trim'; return bodyResult(trimmed + source.slice(core.length), 'trim'); }
+        }
+      }
+
+      stats.misses++;
+      stats.lastRule = 'miss';
+      return null;
     }
 
     /* getPath is called at most once, and only when it can change the answer. */
@@ -406,83 +603,36 @@
 
       var stripped = stripLayoutTags(source);
       var normalized = normalizeSubSkillKey(source);
+      var pathPossible = !!(getPath && couldMatchPath(source, normalized, stripped));
+      /* Cache only answers that can never depend on the hierarchy path: no path
+         rule for the string itself AND none for the trimmed form the retry
+         below would try. */
+      var cacheable = !pathPossible && !trimCouldReachPath(source);
 
-      if (getPath && couldMatchPath(source, normalized, stripped)) {
-        stats.pathLookups++;
-        var full;
-        try { full = normalizePath(getPath() || ''); } catch (e) { full = ''; }
-        if (full) {
-          stats.pathResolved++;
-          var list = matchTables(full);
-          var hit = lookupPath(source, stripped, list);
-          if (!hit && normalized !== source) {
-            hit = lookupPath(normalized, stripLayoutTags(normalized), list);
-          }
-          if (hit) { stats.hits++; stats.pathHits++; stats.lastRule = 'path'; return hit; }
+      if (cacheable && plainCache.has(source)) {
+        var memoed = plainCache.get(source);
+        if (memoed) {
+          stats.hits++;
+          if (memoed.r === 'sub') stats.subSkillHits++;
+          else if (memoed.r === 'template') stats.numHits++;
+          else if (memoed.r === 'path') stats.pathHits++;
+          stats.lastRule = memoed.r;
+          return memoed.v;
         }
+        stats.misses++;
+        stats.lastRule = 'miss';
+        return null;
       }
 
-      var v = global.get(source);
-      if (v) { stats.hits++; stats.lastRule = 'global'; return v; }
-      if (normalized !== source) {
-        v = global.get(normalized);
-        if (v) { stats.hits++; stats.lastRule = 'global'; return v; }
-      }
-      if (stripped && stripped !== source) {
-        v = global.get(stripped) || globalStripped.get(stripped);
-        if (v) { stats.hits++; stats.lastRule = 'global-stripped'; return v; }
-      }
-      v = globalStripped.get(source);
-      if (v) { stats.hits++; stats.lastRule = 'global-stripped'; return v; }
+      var res = lookupBody(source, getPath, stripped, normalized, pathPossible, noTrim);
 
-      /* sub-skills sit exactly where the author puts _subSkills in
-         TryTranslateUiTextCore: after _uiTexts, before _names. */
-      v = subSkills.get(source);
-      if (v) { stats.hits++; stats.subSkillHits++; stats.lastRule = 'sub'; return v; }
-      if (normalized !== source) {
-        v = subSkills.get(normalized);
-        if (v) { stats.hits++; stats.subSkillHits++; stats.lastRule = 'sub'; return v; }
-      }
-      if (stripped && stripped !== source) {
-        v = subSkills.get(stripped) || subSkillsStripped.get(stripped);
-        if (v) { stats.hits++; stats.subSkillHits++; stats.lastRule = 'sub'; return v; }
-      }
-      v = subSkillsStripped.get(source);
-      if (v) { stats.hits++; stats.subSkillHits++; stats.lastRule = 'sub'; return v; }
-
-      v = names.get(source) || (normalized !== source ? names.get(normalized) : null);
-      if (v) { stats.hits++; stats.lastRule = 'name'; return v; }
-
-      /* dynamic descriptions last, so an exact row always beats a template */
-      v = matchTemplates(numGlobal, source) || matchTemplates(numSub, source);
-      if (!v && stripped && stripped !== source) {
-        v = matchTemplates(numGlobal, stripped) || matchTemplates(numSub, stripped);
-      }
-      /* CRLF / escaped-newline variants: the corpus keys use \n, a description
-         built on the Windows side of the engine can arrive with \r\n.  Same
-         text, so try the normalised form before giving up. */
-      if (!v && normalized !== source) {
-        v = matchTemplates(numGlobal, normalized) || matchTemplates(numSub, normalized);
-      }
-      if (v) { stats.hits++; stats.numHits++; stats.lastRule = 'template'; return v; }
-
-      /* Last resort: the runtime string sometimes carries trailing spaces or
-         newlines that the corpus key does not have - the prefab ships both
-         "ブロック数" and "ブロック数\n", and "サブスキルがありません\r" exists
-         too.  Trimming is only a lookup convenience: the trailing whitespace is
-         put back, so layout is unchanged.  Never applied when the whole string
-         is whitespace. */
-      if (!noTrim) {
-        var core = source.replace(/[ \t\r\n\u3000]+$/, '');
-        if (core && core !== source) {
-          var trimmed = lookupLazy(core, getPath, true);
-          if (trimmed) { stats.lastRule = 'trim'; return trimmed + source.slice(core.length); }
+      if (cacheable) {
+        if (plainCache.size >= PLAIN_CACHE_MAX) {
+          plainCache.delete(plainCache.keys().next().value);
         }
+        plainCache.set(source, res ? { v: res.v, r: res.r } : null);
       }
-
-      stats.misses++;
-      stats.lastRule = 'miss';
-      return null;
+      return res ? res.v : null;
     }
 
     /* materialised path variant, used by the offline test harness */
