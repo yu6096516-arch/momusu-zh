@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-06T02:33:56.816962+00:00",
+  "generatedAt": "2026-12-06T02:42:38.488549+00:00",
   "commit": "local",
   "files": {
     "styles.json": {
@@ -17728,8 +17728,8 @@
       "size": 876715
     },
     "UICanvas/_manual/zh_Hans.json": {
-      "sha256": "0ca0311a5b16dc9661b6d94fb5fdf6798c11de36b06a2f2fe3fcd71e971e554b",
-      "size": 1975
+      "sha256": "98939afce61fb7bc10c0b3c93081ad3b754d82c688e6b45ea778e28b9e63976d",
+      "size": 5539
     },
     "UICanvas/_other/zh_Hans.json": {
       "sha256": "dd41242868cc8cf6f77e8307f8a442b0e128272a949e427c913384a63d403cf4",
