@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-06T02:42:38.488549+00:00",
+  "generatedAt": "2026-12-06T02:45:11.454284+00:00",
   "commit": "local",
   "files": {
     "styles.json": {
@@ -482,6 +482,10 @@
     "scenarios/261116s/eventbattle/1118/Eb111803ANml/zh_Hans.json": {
       "sha256": "11da835cbb1a125e5af3b664cf46a2c472d35c8b1ee887e556bc2c77f9463a0b",
       "size": 4290
+    },
+    "scenarios/_manual/zh_Hans.json": {
+      "sha256": "c926ba6c3ba65172149e2cdf7ea8312b2790e6d567f7475bda26833da60589fa",
+      "size": 952
     },
     "scenarios/主线/序章/1100011nml/zh_Hans.json": {
       "sha256": "67bf3a387b9746c1fe69bcbffeaad18b126da6116b759f196fbb3fbd39613742",
