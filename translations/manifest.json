@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-06T02:58:20.971904+00:00",
+  "generatedAt": "2026-12-09T13:19:35.336769+00:00",
   "commit": "local",
   "files": {
     "styles.json": {
@@ -17332,8 +17332,8 @@
       "size": 12734
     },
     "subskills/zh_Hans.json": {
-      "sha256": "13a068e3c54b8b90d94641c020ebbde2d39cf2015b20f046c64eb454f8cad56e",
-      "size": 67555
+      "sha256": "9ad35660687b84e8e12cfc306d7d264e3ab0ef7355ef0cba8ee03ed74b7e8f56",
+      "size": 67987
     },
     "UICanvas/ability_data/zh_Hans.json": {
       "sha256": "0449a5aa027e6a89a6d8e59ca72e8d4e97ad669c835050dc8495babe612a93cb",
@@ -17734,6 +17734,10 @@
     "UICanvas/_manual/zh_Hans.json": {
       "sha256": "04b78e806772cf0b3d0db9b1ec07ba8b0a29bc82be57ad04cd5f7b196e3bc113",
       "size": 5755
+    },
+    "UICanvas/_manual_paths/zh_Hans.json": {
+      "sha256": "30ae6865e1fb34868b539448a268d103af8f16151ff5da5d2e7a1b12d2bc5f2d",
+      "size": 6426
     },
     "UICanvas/_other/zh_Hans.json": {
       "sha256": "dd41242868cc8cf6f77e8307f8a442b0e128272a949e427c913384a63d403cf4",
