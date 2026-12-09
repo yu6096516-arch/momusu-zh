@@ -54,6 +54,7 @@ public sealed class Plugin : MelonMod
         UnityEngine.Object.DontDestroyOnLoad(_host);
         TmpFontInstaller.TryInstall(AndroidPaths.PluginPath, Settings);
         Add<MosaicSuppressor>();
+        Add<MosaicGraphicSuppressor>();
         Add<R18DialogueBackgroundController>();
         Add<StoryLegacyFontReplacer>();
         Add<UiCanvasTranslationScanner>();
