@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-10T08:41:56.938681+00:00",
+  "generatedAt": "2026-12-10T08:59:06.043500+00:00",
   "commit": "local",
   "files": {
     "styles.json": {
@@ -482,6 +482,30 @@
     "scenarios/261116s/eventbattle/1118/Eb111803ANml/zh_Hans.json": {
       "sha256": "11da835cbb1a125e5af3b664cf46a2c472d35c8b1ee887e556bc2c77f9463a0b",
       "size": 4290
+    },
+    "scenarios/eb111906anml/zh_Hans.json": {
+      "sha256": "e290e0aacd1d30a691b0bf794578c9b1a1bb2f6f5d3074da84933aa4e3f4518a",
+      "size": 2848
+    },
+    "scenarios/eb111906bnml/zh_Hans.json": {
+      "sha256": "a3cccb60e0ffcec38d990753fc4c114e96cc993f93fb08ccead3c48398ca44d9",
+      "size": 2702
+    },
+    "scenarios/ev1119051nml/zh_Hans.json": {
+      "sha256": "af67d36a5a37cfb0cb3480d8511a1099490fb201261c8ea88f6d3af692b6b0c8",
+      "size": 7323
+    },
+    "scenarios/ev1119052nml/zh_Hans.json": {
+      "sha256": "543893c1b902e34bb9262e16703404c9b781c3f2bb9fb05d7b8582ba95956911",
+      "size": 2091
+    },
+    "scenarios/ev1119071nml/zh_Hans.json": {
+      "sha256": "07e9953a1f5e6a0ce0b5f274eb16702181fee03c72be4b7d9460774752031654",
+      "size": 4189
+    },
+    "scenarios/ev1119072nml/zh_Hans.json": {
+      "sha256": "f29733b04180f01bfd0b3c1dfe29d830380c79a105d41f8bc436d101decb3444",
+      "size": 5625
     },
     "scenarios/_manual/zh_Hans.json": {
       "sha256": "facb20ff6f27f026f9a3a866601bfc14ea4b23af305ada9052f3d56e0fbde6c8",
