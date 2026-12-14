@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+ <PropertyGroup>
+  <TargetFramework>net6.0</TargetFramework><LangVersion>latest</LangVersion><AssemblyName>BattleHintLines</AssemblyName>
+  <DebugType>none</DebugType><Deterministic>true</Deterministic>
+  <GameRoot Condition="'$(GameRoot)' == ''">C:\mnms_td_r18</GameRoot>
+ </PropertyGroup>
+ <ItemGroup>
+  <Reference Include="$(GameRoot)\BepInEx\core\BepInEx.Core.dll;$(GameRoot)\BepInEx\core\BepInEx.Unity.IL2CPP.dll;$(GameRoot)\BepInEx\core\0Harmony.dll;$(GameRoot)\BepInEx\core\Il2CppInterop.Runtime.dll" Private="false"/>
+  <Reference Include="$(GameRoot)\BepInEx\interop\UnityEngine.CoreModule.dll;$(GameRoot)\BepInEx\interop\UnityEngine.UIModule.dll;$(GameRoot)\BepInEx\interop\UnityEngine.UI.dll;$(GameRoot)\BepInEx\interop\UnityEngine.ImageConversionModule.dll;$(GameRoot)\BepInEx\interop\Il2Cppmscorlib.dll" Private="false"/>
+ <Reference Include="$(GameRoot)\BepInEx\interop\Unity.TextMeshPro.dll" Private="false"/><EmbeddedResource Include="hints.tsv" LogicalName="hints.tsv"/></ItemGroup>
+</Project>

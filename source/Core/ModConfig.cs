@@ -32,6 +32,7 @@ public sealed class ModConfig
     public ConfigEntry<bool> EnableTranslationAutoUpdate { get; }
     public ConfigEntry<bool> ManualSyncWithF6 { get; }
     public ConfigEntry<string> TranslationUpdateBaseUrl { get; }
+    public ConfigEntry<bool> EnableFontAssetAutoUpdate { get; }
     public ConfigEntry<string> TranslationAssetUpdateBaseUrl { get; }
     public ConfigEntry<int> TranslationUpdateTimeoutSeconds { get; }
     public ConfigEntry<int> TranslationUpdateConcurrentDownloads { get; }
@@ -125,6 +126,15 @@ public sealed class ModConfig
             "BaseUrl",
             "https://raw.githubusercontent.com/Berumic/MonsterMusumeTDChineseTranslation/main/translations",
             "翻译文件与 manifest.json 所在的远程基础地址");
+        EnableFontAssetAutoUpdate = config.Bind(
+            "Translation.Update",
+            "FontAssetAutoUpdate",
+#if ANDROID
+            true,
+#else
+            false,
+#endif
+            "允许下载字体更新并在下次启动时安装；PC 默认关闭以保留随包补字字体");
         TranslationAssetUpdateBaseUrl = config.Bind(
             "Translation.Update",
             "AssetBaseUrl",

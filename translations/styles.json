@@ -238,6 +238,13 @@
       "outlineColor": "#FFFFFF",
       "lineSpacing": 8
     },
+    "LoginBonusSheet_1(Clone)/Left/Speech/TextBox/Text": {
+      "font": "alimama",
+      "outline": false,
+      "faceDilate": 0.15,
+      "outlineColor": "#FFFFFF",
+      "lineSpacing": 8
+    },
     "Viewport/Mask/Content/Shop_SaleContent2": {
       "font": "alimama",
       "outline": false,

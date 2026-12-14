@@ -116,14 +116,14 @@ public sealed class TranslationUpdateController : MonoBehaviour
             : "Update connection: explicit proxy (system proxy discovery disabled)");
 #endif
         _updateTask = Task.Run(() => SynchronizeAsync(translationRoot, baseUrl, timeoutSeconds, proxyUrl, directConnection, concurrency));
-        if (!string.IsNullOrWhiteSpace(assetBaseUrl))
+        if (Plugin.Settings.EnableFontAssetAutoUpdate.Value && !string.IsNullOrWhiteSpace(assetBaseUrl))
         {
             _assetHandled = false;
             Plugin.Log?.LogInfo("Checking for font asset updates in the background");
             _assetUpdateTask = Task.Run(() => SynchronizeFontAssetAsync(
                 Paths.PluginPath, assetBaseUrl, timeoutSeconds, proxyUrl, directConnection));
         }
-        else
+        else if (Plugin.Settings.EnableFontAssetAutoUpdate.Value)
         {
             Plugin.Log?.LogWarning("Font asset auto-update skipped: remote asset base URL is empty");
         }
@@ -190,6 +190,10 @@ public sealed class TranslationUpdateController : MonoBehaviour
 
     public static void ApplyPendingAssetUpdate(string pluginRoot)
     {
+        if (Plugin.Settings?.EnableFontAssetAutoUpdate.Value != true ||
+            string.IsNullOrWhiteSpace(Plugin.Settings.TranslationAssetUpdateBaseUrl.Value?.Trim().TrimEnd('/')))
+            return;
+
         var targetPath = Path.Combine(pluginRoot, FontAssetName);
         var pendingPath = targetPath + PendingSuffix;
         var pendingManifestPath = Path.Combine(

@@ -1,6 +1,12 @@
-﻿# 魔物娘TD 完整汉化
+# 魔物娘TD 完整汉化
 
-《モンスター娘TD（魔物娘TDX）》PC 版的**中文汉化**，主界面图片ui未汉化（施工中）
+《モンスター娘TD（魔物娘TDX）》PC 版中文汉化。
+
+### PC 增补包（2026-12-14）
+
+**[下载 UI、图鉴字幕、战斗提示和签到修复增补包](https://github.com/yu6096516-arch/momusu-zh/raw/refs/heads/main/pc-addons/Momusu-PC-Addons.zip)** · [更新内容与安装说明](pc-addons/README.md)
+
+新用户请先按下文安装前置和基础汉化包。已有基础汉化的玩家请退出游戏、备份 BepInEx，再将增补包里的 BepInEx 合并到游戏根目录。重启游戏生效，F6 不能加载新插件。只下载旧版 Release 不包含本次增补。
 
 ---
 
@@ -67,7 +73,7 @@ Enabled = false              # 自动更新：建议关，别让它覆盖本地
 ManualSyncWithF6 = false     # F6 只重载本地
 ```
 
-> ⚠️ `AssetBaseUrl` 一定留空——否则插件会去下载原版字体，把补好字形的字体覆盖回去。
+> PC 源码加入了 `FontAssetAutoUpdate`（默认 `false`）。即使旧配置还留有 `AssetBaseUrl`，译文同步也不会下载或安装字体。旧版 DLL 不识别此开关，仍需将 `AssetBaseUrl` 留空；若本地字体已被覆盖，还需从发行包恢复补字后的 `alimama`。
 
 ---
 

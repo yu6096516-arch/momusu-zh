@@ -110,6 +110,7 @@ try
     var config = new ModConfig(new ConfigFile(settingsPath));
     Check(config.UiTextFaceDilate.Value == 0.35f, "New UI face dilate default is 0.35");
     Check(config.FontAssetPath.Value == "alimama-android", "Android font filename is distinct from PC");
+    Check(config.EnableFontAssetAutoUpdate.Value, "Android keeps font updates enabled by default");
     Check(config.TranslationAssetUpdateBaseUrl.Value.EndsWith("/assets/android"), "Android font update channel");
     Check(!config.EnableUiSnapshotHotkey.Value && !config.EnableSubSkillScanHotkey.Value, "Desktop diagnostics disabled by default");
     config.Language.Value = "zh_Hans";
@@ -455,6 +456,16 @@ try
     server.Files["/alimama-android"] = current;
     var fontUpdate = await InvokeUpdate("SynchronizeFontAssetAsync", fonts, server.Url, 3);
     Check(Property<bool>(fontUpdate, "Downloaded") && File.ReadAllBytes(Path.Combine(fonts, "alimama-android")).SequenceEqual(old), "Font download is staged without replacing the loaded font");
+    Plugin.Settings = new ModConfig(new ConfigFile(Path.Combine(root, "font-update-test-config.json")));
+    Plugin.Settings.TranslationAssetUpdateBaseUrl.Value = server.Url;
+    Plugin.Settings.EnableFontAssetAutoUpdate.Value = false;
+    TranslationUpdateController.ApplyPendingAssetUpdate(fonts);
+    Check(File.ReadAllBytes(Path.Combine(fonts, "alimama-android")).SequenceEqual(old) && File.Exists(Path.Combine(fonts, "alimama-android.pending")), "Disabled font updates do not install a staged font");
+    Plugin.Settings.EnableFontAssetAutoUpdate.Value = true;
+    Plugin.Settings.TranslationAssetUpdateBaseUrl.Value = " ";
+    TranslationUpdateController.ApplyPendingAssetUpdate(fonts);
+    Check(File.ReadAllBytes(Path.Combine(fonts, "alimama-android")).SequenceEqual(old) && File.Exists(Path.Combine(fonts, "alimama-android.pending")), "An empty asset URL does not install a staged font");
+    Plugin.Settings.TranslationAssetUpdateBaseUrl.Value = server.Url;
     TranslationUpdateController.ApplyPendingAssetUpdate(fonts);
     Check(File.ReadAllBytes(Path.Combine(fonts, "alimama-android")).SequenceEqual(current) && !File.Exists(Path.Combine(fonts, "alimama-android.pending")), "Verified pending font installs at next startup");
     File.WriteAllBytes(Path.Combine(fonts, "alimama-android.pending"), old);
