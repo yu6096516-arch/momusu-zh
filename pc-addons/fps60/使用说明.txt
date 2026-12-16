@@ -1,0 +1,3 @@
+MMS 60 帧插件 1.1.0（Windows PC）
+关闭游戏。需要已安装 BepInEx。把 Mms60.dll 复制到游戏目录的 BepInEx\plugins，再启动游戏。若已装新版汉化增补包，无需重复安装。
+卸载：关闭游戏，把同名 DLL 移出 plugins。不会修改存档或游戏速度。实际帧率可在 BepInEx\LogOutput.log 搜索 foreground average。
