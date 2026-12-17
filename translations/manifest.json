@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-14T12:30:53.704Z",
+  "generatedAt": "2026-12-17T09:25:06.720Z",
   "commit": "local",
   "files": {
     "styles.json": {
@@ -8,8 +8,8 @@
       "size": 38220
     },
     "names/zh_Hans.json": {
-      "sha256": "3b7f1a0e00fa1c2029434703cbee9c725282a0e784497f2f7038778a93fc27bf",
-      "size": 791833
+      "size": 792594,
+      "sha256": "19fa4cea8ead0dbf5af116557a1f7167a9ba4cc55dd452437c6240e2750b905e"
     },
     "scenarios/261024/eb111601anml/zh_Hans.json": {
       "sha256": "60d292ba3e5b8166a7e3c3997050fce685f0fe5a5e12850fdf34e634b27d715e",
@@ -17774,6 +17774,90 @@
     "UICanvas/_battle_hint_parts/zh_Hans.json": {
       "sha256": "44416de53b6b2366e32065e27b8abec8ed47dad8315c210923c5b52c070866ec",
       "size": 18580624
+    },
+    "scenarios/261217/eb112001bnml/zh_Hans.json": {
+      "size": 2029,
+      "sha256": "ca1d6b3add511fd2a95bb66601dcb3ba6a328f3fc907f9effd70190885060f04"
+    },
+    "scenarios/261217/eb112002anml/zh_Hans.json": {
+      "size": 2195,
+      "sha256": "75ef089a4e26bf68b70b8e349f202ae33d549f353923bf5ff138adaece29c887"
+    },
+    "scenarios/261217/eb112002bnml/zh_Hans.json": {
+      "size": 2024,
+      "sha256": "16371d1f7fcd9cc7fdd7c22d8926bf2f64d068237bfe4145cb51efc69ffaaec9"
+    },
+    "scenarios/261217/eb112003bnml/zh_Hans.json": {
+      "size": 2740,
+      "sha256": "e656ab85d75208d6465461a69ab8eb87fac817f5628ecf10b089cb98bd582789"
+    },
+    "scenarios/261217/eb112004anml/zh_Hans.json": {
+      "size": 2501,
+      "sha256": "a2e36dfad57287a01bb561f2f5a4a558f51754ce4bce1a86e185a04e50c40a73"
+    },
+    "scenarios/261217/ev1120011nml/zh_Hans.json": {
+      "size": 6785,
+      "sha256": "9ac3daaf97b9cd23fc7822c5807c8f92843a29cdadffd448e0d522b5c70c82e2"
+    },
+    "scenarios/261217/ev1120031nml/zh_Hans.json": {
+      "size": 6502,
+      "sha256": "0b04b93d4fa4171eaefc0c42f6294830bae650ef0f70d4223c1e093cf9f03876"
+    },
+    "scenarios/261217/ev1120042nml/zh_Hans.json": {
+      "size": 5622,
+      "sha256": "fce01c84ca0596fd71d6dcd97d21070e9a55de26357901ddc166b0eed738d870"
+    },
+    "scenarios/261217/10461a0_nml/zh_Hans.json": {
+      "size": 6657,
+      "sha256": "239f61d0f2a36b430fc65fca9d6dfc145d982bb7c8f6ac5e5ae26f8669eaf54e"
+    },
+    "scenarios/261217/10461b0_nml/zh_Hans.json": {
+      "size": 5853,
+      "sha256": "815736c2db5b31afcd93dfcd1300dfc74ab89f7663e74cc5b9b8b5164284e91f"
+    },
+    "scenarios/261217/10470a0_nml/zh_Hans.json": {
+      "size": 5449,
+      "sha256": "014d8bb3b2fdef8b6889c1956a6bdee77273e04cf8b5868ce245498f35e1c497"
+    },
+    "scenarios/261217/10470b0_nml/zh_Hans.json": {
+      "size": 4981,
+      "sha256": "c436735b67cfeebd2b3805d6124175b95657e8ecacf92b81421cb2fcf7cb8b0a"
+    },
+    "scenarios/261217/10497a0_nml/zh_Hans.json": {
+      "sha256": "9a3321230c46179d0d7fbf2423f7cdf484902708231f63bcd70b38c44dd6ffa4",
+      "size": 7485
+    },
+    "scenarios/261217/10497b0_nml/zh_Hans.json": {
+      "size": 7621,
+      "sha256": "94911f8b503f22aaf5f7e7dccba6c37a04679e55e6dcc6ee5a6ce5f0e97aa68e"
+    },
+    "scenarios/261217/10461a1_r18/zh_Hans.json": {
+      "size": 9669,
+      "sha256": "bda7b6ccd626daee431001a0b50acf454bf06a02b38c1619bb5b137f0e3888d1"
+    },
+    "scenarios/261217/10461b1_r18/zh_Hans.json": {
+      "size": 10487,
+      "sha256": "5c5640291d20412f7d770e980e232b4c5384daceeb4b0650062777762a7c9613"
+    },
+    "scenarios/261217/10470a1_r18/zh_Hans.json": {
+      "size": 12592,
+      "sha256": "d55b27140201d9aaa738cd79bbc4f7645f576d3cacef6709afee3ab8f4d50b47"
+    },
+    "scenarios/261217/10470b1_r18/zh_Hans.json": {
+      "size": 11013,
+      "sha256": "4681a01da2753c4340f90a6b3baf045d31b2fc8b309a66fd66fa41636d540184"
+    },
+    "scenarios/261217/10497a1_r18/zh_Hans.json": {
+      "sha256": "c030488235f4154b1c5e781ae4016fe8717f91aa06de7ed04979a80cb7593dfa",
+      "size": 13883
+    },
+    "scenarios/261217/10497b1_r18/zh_Hans.json": {
+      "sha256": "79dca82f34820456a7672c0f0f368250b9cbec90bf83b096f398c881d82e1c87",
+      "size": 14187
+    },
+    "UICanvas/update_261217/zh_Hans.json": {
+      "size": 195888,
+      "sha256": "90f568ea5b50d8a4e95f6802d586d28bc96bce8ebcbde412f225bafe844a81c4"
     }
   }
 }

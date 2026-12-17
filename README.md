@@ -2,11 +2,9 @@
 
 《モンスター娘TD（魔物娘TDX）》PC 版中文汉化。
 
-### PC 增补包（2026-12-14）
+### [下载 PC 完整汉化 v2.1.3（2026-12-17 R3）](https://github.com/yu6096516-arch/momusu-zh/releases/tag/v2.1.3)
 
-**[下载 UI、图鉴字幕、战斗提示和签到修复增补包](https://github.com/yu6096516-arch/momusu-zh/raw/refs/heads/main/pc-addons/Momusu-PC-Addons.zip)** · [更新内容与安装说明](pc-addons/README.md)
-
-新用户请先按下文安装前置和基础汉化包。已有基础汉化的玩家请退出游戏、备份 BepInEx，再将增补包里的 BepInEx 合并到游戏根目录。重启游戏生效，F6 不能加载新插件。只下载旧版 Release 不包含本次增补。
+已整合 UI、图鉴语音字幕、战斗提示和签到修复，不用另装增补包。首次安装仍需下方前置。升级前请退出游戏、备份 BepInEx，旧版如装过 Mms60.dll，请移出插件目录。
 
 ---
 
@@ -45,9 +43,7 @@
 
 **第二步：装汉化包**
 
-到 [Releases](https://github.com/yu6096516-arch/momusu-zh/releases/tag/v2.1) 下载 `MonmusuTD_zh-Hans_v2.1.zip`（58.6 MB），
-把里面的 `BepInEx` 文件夹覆盖到游戏根目录即可（已含插件、译文、字体、配置、性能补丁）。
-
+到 [Releases](https://github.com/yu6096516-arch/momusu-zh/releases/tag/v2.1.3) 下载 MonmusuTD_PC_20261217_r3.zip，将其中的 BepInEx 文件夹合并到游戏根目录，重启游戏。升级时请注意保留个人配置。
 
 ---
 
@@ -105,6 +101,8 @@ MaxBatchMilliseconds = 15
 ---
 
 ## 更新记录
+
+**v2.1.3（2026-12-17）** — [完整包与说明](https://github.com/yu6096516-arch/momusu-zh/releases/tag/v2.1.3)。新增 198 条主数据、20 个场景共 753 条台词，补齐签到和新角色语音匹配键，统一三名角色译名。未包含已撤回的 60 帧插件。
 
 **v2.1（2026-12-10）** — 同步 12/10 更新（1.1.152 / 672064ec70）
 - 主数据新增 92 条全部译完：护符系统（24 条）、第八回圣诞大讨伐（活动名/每日任务/讨伐说明/暗黑圣诞老人图鉴）、3 个扭蛋详情、商店礼包与页签、新敌人名
