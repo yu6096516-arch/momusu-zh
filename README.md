@@ -2,7 +2,7 @@
 
 《モンスター娘TD（魔物娘TDX）》PC 版中文汉化。
 
-### [下载 PC 完整汉化 v2.1.3（2026-12-17 R3）](https://github.com/yu6096516-arch/momusu-zh/releases/tag/v2.1.3)
+### [下载 PC 完整汉化 v2.1.4（2026-12-17 R4）](https://github.com/yu6096516-arch/momusu-zh/releases/tag/v2.1.4)
 
 已整合 UI、图鉴语音字幕、战斗提示和签到修复，不用另装增补包。首次安装仍需下方前置。升级前请退出游戏、备份 BepInEx，旧版如装过 Mms60.dll，请移出插件目录。
 
@@ -43,7 +43,7 @@
 
 **第二步：装汉化包**
 
-到 [Releases](https://github.com/yu6096516-arch/momusu-zh/releases/tag/v2.1.3) 下载 MonmusuTD_PC_20261217_r3.zip，将其中的 BepInEx 文件夹合并到游戏根目录，重启游戏。升级时请注意保留个人配置。
+到 [Releases](https://github.com/yu6096516-arch/momusu-zh/releases/tag/v2.1.4) 下载 MonmusuTD_PC_20261217_r4.zip，将其中的 BepInEx 文件夹合并到游戏根目录，重启游戏。升级时请注意保留个人配置。
 
 ---
 
@@ -101,6 +101,8 @@ MaxBatchMilliseconds = 15
 ---
 
 ## 更新记录
+
+**v2.1.4（R4）** — 修正贝拉加拉专武「巴塔·加拉」：在场时，我方所有单位施加冻结的成功率变为原来的1.2倍。仅修正译文，不改变战斗数值。
 
 **v2.1.3（2026-12-17）** — [完整包与说明](https://github.com/yu6096516-arch/momusu-zh/releases/tag/v2.1.3)。新增 198 条主数据、20 个场景共 753 条台词，补齐签到和新角色语音匹配键，统一三名角色译名。未包含已撤回的 60 帧插件。
 
