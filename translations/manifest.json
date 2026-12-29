@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T17:23:14.571733+00:00",
+  "generatedAt": "2026-12-29T11:36:59.014236+00:00",
   "commit": "local",
   "files": {
     "styles.json": {
@@ -8,8 +8,8 @@
       "size": 38220
     },
     "names/zh_Hans.json": {
-      "size": 792594,
-      "sha256": "19fa4cea8ead0dbf5af116557a1f7167a9ba4cc55dd452437c6240e2750b905e"
+      "size": 793965,
+      "sha256": "745aa32db03766c47ae50cdaf98a3fb30b3959f10d3862b3ea6ea9068396b80f"
     },
     "scenarios/261024/eb111601anml/zh_Hans.json": {
       "sha256": "60d292ba3e5b8166a7e3c3997050fce685f0fe5a5e12850fdf34e634b27d715e",
@@ -17500,8 +17500,8 @@
       "size": 4295
     },
     "UICanvas/help_window_data/zh_Hans.json": {
-      "sha256": "8d8287cfa795fea13e8eb07e62bec97c934387db15f98e29ea82eed79a31f309",
-      "size": 2905337
+      "sha256": "5c6c93c45c46b2387f26fadd8644cd91c16365765778b8795ba7d29e7fd056c4",
+      "size": 2985577
     },
     "UICanvas/interact_story_data/zh_Hans.json": {
       "sha256": "beabce8aac1472c38c5fe20d9f4114906d70854bf836f49481b9b7f4f95994f9",
@@ -17772,8 +17772,8 @@
       "size": 545
     },
     "UICanvas/_battle_hint_parts/zh_Hans.json": {
-      "sha256": "a442fb147d9d3ac35223be256107d686d9809a64064315f21f8539c6c3570428",
-      "size": 18619671
+      "sha256": "a526fa3475252ff74faed89c714cbb0f0a86aacf51a273031b06e4c9420e6a0e",
+      "size": 18699827
     },
     "scenarios/261217/eb112001bnml/zh_Hans.json": {
       "size": 2029,
@@ -17886,6 +17886,146 @@
     "UICanvas/update_261223/zh_Hans.json": {
       "sha256": "49494e8a3f08e1bbff21e879116c7eb9fbaba692130dd13f64ecd882e785e0a6",
       "size": 45739
+    },
+    "scenarios/261229/10494a0_nml/zh_Hans.json": {
+      "sha256": "53a317e63448b33b6680ef62d42252032a2799277e603a460108430d42494375",
+      "size": 4913
+    },
+    "scenarios/261229/10494a1_r18/zh_Hans.json": {
+      "sha256": "7ca356ef07bdfa98e2a0691d5308f247d3a78bdfc0415b30dbebb348de1c5f65",
+      "size": 11761
+    },
+    "scenarios/261229/10494b0_nml/zh_Hans.json": {
+      "sha256": "baf85bb0b022d381b3518af032f5546f962b21c0b4b902c9733d1acdff239b34",
+      "size": 5657
+    },
+    "scenarios/261229/10494b1_r18/zh_Hans.json": {
+      "sha256": "6ebe15c034bdd47ea5eab9e38bae68d56082075b248ebc96f476bf22245b8cbb",
+      "size": 13581
+    },
+    "scenarios/261229/10495a0_nml/zh_Hans.json": {
+      "sha256": "118cd34edb02bb3b0e2638594b3542f53dfd1ff3fb8a7ffb1e3a5153ffa0082c",
+      "size": 5528
+    },
+    "scenarios/261229/10495a1_r18/zh_Hans.json": {
+      "sha256": "73a4f05050126aff64668cd10c88d5d7039a8096a45a03fb3279dd273742d178",
+      "size": 13863
+    },
+    "scenarios/261229/10495b0_nml/zh_Hans.json": {
+      "sha256": "a85b872e7f611399abfe2871763b14bc766836d0ab998cb7b82255673eee6959",
+      "size": 5854
+    },
+    "scenarios/261229/10495b1_r18/zh_Hans.json": {
+      "sha256": "969f261de312b0f703483f3f4b6389da93cc07859c5e451989b06d9c5f872059",
+      "size": 12579
+    },
+    "scenarios/261229/10496a0_nml/zh_Hans.json": {
+      "sha256": "71d6455fb761b99a753fa7e0fde175856f0a193ef2701e4ad858ce7660251b2b",
+      "size": 7257
+    },
+    "scenarios/261229/10496a1_r18/zh_Hans.json": {
+      "sha256": "3f2aeeb7d204c630fd790ff5087846ccc4b9fd9c1cb98db4ec10929af6ef4f74",
+      "size": 12489
+    },
+    "scenarios/261229/10496b0_nml/zh_Hans.json": {
+      "sha256": "49f82aa3b6df0f7ba201da674241572d9d2e97084ecb49116bb0f98c9e7909a0",
+      "size": 7369
+    },
+    "scenarios/261229/10496b1_r18/zh_Hans.json": {
+      "sha256": "d86b3425af91aad2d8db4d712e2586b4c3c45df7ecdbb0b74dab45a730af1f84",
+      "size": 12134
+    },
+    "scenarios/261229/10498a0_nml/zh_Hans.json": {
+      "sha256": "7e5a4b2b72c260e0990aa86740e13bf73ec8e1b8f107a2602c2f5644d604f906",
+      "size": 7515
+    },
+    "scenarios/261229/10498a1_r18/zh_Hans.json": {
+      "sha256": "0c15ac150dbd605f03df457a205ef5f8cd06a20123b4c177f213945c2859f562",
+      "size": 13720
+    },
+    "scenarios/261229/10498b0_nml/zh_Hans.json": {
+      "sha256": "f6d61f5ccb5d858db97c15b6ee0073761f15ac3243d235c546c03e66dece98c8",
+      "size": 6490
+    },
+    "scenarios/261229/10498b1_r18/zh_Hans.json": {
+      "sha256": "6f335e62b160834bb7f3ae386bc88e3ba6920cfb19469fa6e1b746be4f814b24",
+      "size": 12771
+    },
+    "scenarios/261229/10499a0_nml/zh_Hans.json": {
+      "sha256": "392c9d89145c389105e4d5713be338096fac55718f6ae7c8dceff15f69a37221",
+      "size": 7078
+    },
+    "scenarios/261229/10499a1_r18/zh_Hans.json": {
+      "sha256": "bd4aa5581a95bb623d828e36eac13d22e2b225619a2f086b5e57b8b2f9bf4486",
+      "size": 10830
+    },
+    "scenarios/261229/10499b0_nml/zh_Hans.json": {
+      "sha256": "cc23886bd072833942cd70265268a639fe293a177a8d4e85c7c00e96d1c5be1f",
+      "size": 5703
+    },
+    "scenarios/261229/10499b1_r18/zh_Hans.json": {
+      "sha256": "2fa25093d493c03022a488611f85ca936110202eeaa749616d3c905f334d9954",
+      "size": 10776
+    },
+    "scenarios/261229/eb112101bnml/zh_Hans.json": {
+      "sha256": "d371b5d17d8a3de3bfd712025f442da9fb606f1af3dfb394bec3efa06c79263d",
+      "size": 1473
+    },
+    "scenarios/261229/eb112102anml/zh_Hans.json": {
+      "sha256": "18f58b7634d6c75dff2a34265f61589d504cd17146e9584364700f949dc6ee80",
+      "size": 2405
+    },
+    "scenarios/261229/eb112102bnml/zh_Hans.json": {
+      "sha256": "d7f5cf7335f7dfeb7663c425d914608a1977c3a0b7b4b53f7e833c232243f8b4",
+      "size": 2661
+    },
+    "scenarios/261229/eb112103anml/zh_Hans.json": {
+      "sha256": "565b7de9cd743126c9de08b33a6958c6ae87538d6c4b9518145d483dc331d5bb",
+      "size": 3176
+    },
+    "scenarios/261229/eb112104anml/zh_Hans.json": {
+      "sha256": "05c7905cdb7df00c6d7f2a1c212444d3d916170eeb481fee7baa78d95466e5a6",
+      "size": 3527
+    },
+    "scenarios/261229/eb112106anml/zh_Hans.json": {
+      "sha256": "a67a625c2862db0edca1a5464feacffb7718e4dda7543a1136d38ddcea3dcac6",
+      "size": 2142
+    },
+    "scenarios/261229/eb112106bnml/zh_Hans.json": {
+      "sha256": "95a121b8f3aba85be52578a1af602842febc8fbaf2f6cd4d350d795a7f22f612",
+      "size": 2839
+    },
+    "scenarios/261229/eb112107anml/zh_Hans.json": {
+      "sha256": "c7e396d08cb2f572aaf528c94d1f2c7bdc12dbbe6da7f6b4a121ee97edb66964",
+      "size": 3311
+    },
+    "scenarios/261229/ev1121011nml/zh_Hans.json": {
+      "sha256": "3e2e1dbd462d68b8439e4266548fb76ee9c48da62ba91b30617e96fb43b7de82",
+      "size": 11847
+    },
+    "scenarios/261229/ev1121032nml/zh_Hans.json": {
+      "sha256": "eee6679664fc85d909bc8b0a34e3dc3f4744b04876aee7702ad8817d1e48d9c3",
+      "size": 8315
+    },
+    "scenarios/261229/ev1121042nml/zh_Hans.json": {
+      "sha256": "8864754eff5d01776a97cdd8904b36b5df7cb21a7b8db628fa09f19cc4b4f4d7",
+      "size": 6715
+    },
+    "scenarios/261229/ev1121051nml/zh_Hans.json": {
+      "sha256": "49e3e08510ef2046db450e76662fef3e13394738ee596571e2784dfe1a5f5728",
+      "size": 5974
+    },
+    "scenarios/261229/ev1121052nml/zh_Hans.json": {
+      "sha256": "a94d4ffb43d0813b6f7c81e756f1273cf4e54d94d16b7ba0046811949cc72616",
+      "size": 6703
+    },
+    "scenarios/261229/ev1121072nml/zh_Hans.json": {
+      "sha256": "659b875c96be18f582fb2b7183503009bdc5e1b75c9053bcf3d0d1a1936db440",
+      "size": 14187
+    },
+    "UICanvas/update_261229/zh_Hans.json": {
+      "sha256": "35f115fe99c0e943f330c811d9e86a6132199498860e3f83fb22dc70db30755e",
+      "size": 168762
     }
   }
 }

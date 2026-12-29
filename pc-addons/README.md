@@ -11,5 +11,5 @@
 
 使用 .NET 6 SDK，在 ui111、voice104、hint-lines 目录分别运行 dotnet build -c Release -p:GameRoot="你的游戏根目录"。游戏须已运行过以生成 interop。Images 与 MomusuUiZh.dll 放在同一目录下；另外两个 DLL 放入 BepInEx/plugins。源码中的 TSV 是编译用词表。
 
-安装包 SHA-256：4FBB541F8EE6294942F726650E1C7827554B0785870E3123F9ABDCB46755679C
+安装包 SHA-256：1FD8F5D34B7AAD6E378A460B4BB1D021C47B89F85D9E3B5F5EF40A7C04723867
 
